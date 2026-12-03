@@ -19,7 +19,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Dividing by every new public repository takes out GitHub's own growth: half a million a month in 2016, more than eleven million by late 2026. A repository counts only if most of its code is in the language, as GitHub detects it, and forks are left out. GitHub does not tell Lean 3 from Lean 4, and still calls Rocq by its old name, Coq. Many repositories are coursework or experiments, and a class that gives every student a repository shows up as a hump, as in Lean in early 2020. GitHub gives a repository a language only once code is pushed to it, so the latest months can still rise. Nothing here says who or what wrote the code.",
- "updated": "2026-12-02T02:58:42Z",
+ "updated": "2026-12-03T07:46:47Z",
  "new_data": "2026-12-02",
  "lines": [
   {
@@ -531,15 +531,15 @@
     ],
     [
      "2026-09-01",
-     208.22
+     210.85
     ],
     [
      "2026-10-01",
-     270.96
+     274.83
     ],
     [
      "2026-11-01",
-     402.21
+     407.68
     ]
    ]
   },
@@ -1052,15 +1052,15 @@
     ],
     [
      "2026-09-01",
-     11.94
+     12.04
     ],
     [
      "2026-10-01",
-     14.52
+     14.68
     ],
     [
      "2026-11-01",
-     16.28
+     16.53
     ]
    ]
   },
@@ -1573,15 +1573,15 @@
     ],
     [
      "2026-09-01",
-     2.65
+     2.68
     ],
     [
      "2026-10-01",
-     2.99
+     3.03
     ],
     [
      "2026-11-01",
-     3.2
+     3.21
     ]
    ]
   },
@@ -2094,15 +2094,15 @@
     ],
     [
      "2026-09-01",
-     3.74
+     3.78
     ],
     [
      "2026-10-01",
-     3.7
+     3.75
     ],
     [
      "2026-11-01",
-     3.63
+     3.68
     ]
    ]
   }
