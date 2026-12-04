@@ -19,8 +19,8 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "OpenRouter publishes current prices only, so this series starts the day collection began and gains one observation per day. It has no history before then.",
- "updated": "2026-12-03T07:45:40Z",
- "new_data": "2026-12-03",
+ "updated": "2026-12-04T15:01:06Z",
+ "new_data": "2026-12-04",
  "lines": [
   {
    "name": "Cheapest decile",
@@ -500,6 +500,10 @@
     [
      "2026-12-03",
      0.0605
+    ],
+    [
+     "2026-12-04",
+     0.06
     ]
    ]
   },
@@ -981,6 +985,10 @@
     [
      "2026-12-03",
      0.5
+    ],
+    [
+     "2026-12-04",
+     0.5
     ]
    ]
   },
@@ -1461,6 +1469,10 @@
     ],
     [
      "2026-12-03",
+     4.0
+    ],
+    [
+     "2026-12-04",
      4.0
     ]
    ]

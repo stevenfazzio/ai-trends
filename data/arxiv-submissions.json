@@ -19,7 +19,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Counted by submission date and primary-or-cross-listed category, so a paper in both cs.LG and cs.CL appears in both lines. The newest month is dropped because cross-lists keep landing for weeks after a month closes.",
- "updated": "2026-12-03T07:46:04Z",
+ "updated": "2026-12-04T15:01:41Z",
  "new_data": "2026-12-03",
  "lines": [
   {
@@ -591,7 +591,7 @@
     ],
     [
      "2026-10-01",
-     6620.0
+     6623.0
     ]
    ]
   },
@@ -1737,7 +1737,7 @@
     ],
     [
      "2026-10-01",
-     3384.0
+     3386.0
     ]
    ]
   },
