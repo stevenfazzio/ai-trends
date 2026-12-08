@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Capacity the sites can draw, not the electricity they actually consume. Epoch tracks roughly eighty sites and the coverage is overwhelmingly American, so this is a floor on the global total rather than a measurement of it. Their timelines extend to 2030 because they include announced build schedules; everything after today is excluded here. As Epoch adds sites, earlier totals rise too.",
- "updated": "2026-12-07T19:52:44Z",
+ "updated": "2026-12-08T18:43:58Z",
  "new_data": "2026-12-02",
  "lines": [
   {
@@ -216,10 +216,6 @@
     ],
     [
      "2023-09-18",
-     509.0
-    ],
-    [
-     "2023-10-01",
      509.0
     ],
     [
@@ -1443,7 +1439,7 @@
      20985.0083296
     ],
     [
-     "2026-12-07",
+     "2026-12-08",
      20985.0083296
     ]
    ],
