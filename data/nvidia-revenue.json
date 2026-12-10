@@ -19,8 +19,8 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Total company revenue; NVIDIA's datacentre segment is not broken out in XBRL.",
- "updated": "2026-12-09T21:18:18Z",
- "new_data": "2026-08-27",
+ "updated": "2026-12-10T23:03:12Z",
+ "new_data": "2026-12-10",
  "lines": [
   {
    "name": "NVIDIA total revenue",
@@ -296,6 +296,10 @@
     [
      "2026-07-26",
      96221000000.0
+    ],
+    [
+     "2026-10-25",
+     115844000000.0
     ]
    ]
   }
