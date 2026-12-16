@@ -19,7 +19,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "OpenRouter publishes current prices only, so this series starts the day collection began and gains one observation per day. It has no history before then.",
- "updated": "2026-12-16T02:27:47Z",
+ "updated": "2026-12-16T17:23:23Z",
  "new_data": "2026-12-16",
  "lines": [
   {

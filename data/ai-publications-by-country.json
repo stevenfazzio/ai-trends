@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are a fifth to two-fifths of the subfield, depending on the year. Recent years keep growing as indexing catches up. OpenAlex's Artificial Intelligence subfield is broader than its name: it takes in cryptography, quantum information, and logic and type systems alongside machine learning.",
- "updated": "2026-12-16T02:27:48Z",
+ "updated": "2026-12-16T17:23:24Z",
  "new_data": "2026-08-06",
  "lines": [
   {
@@ -44,15 +44,15 @@
     ],
     [
      "2014-01-01",
-     7878.0
+     7879.0
     ],
     [
      "2015-01-01",
-     8506.0
+     8507.0
     ],
     [
      "2016-01-01",
-     9333.0
+     9334.0
     ],
     [
      "2017-01-01",
@@ -64,15 +64,15 @@
     ],
     [
      "2019-01-01",
-     15665.0
+     15669.0
     ],
     [
      "2020-01-01",
-     18744.0
+     18760.0
     ],
     [
      "2021-01-01",
-     20939.0
+     20938.0
     ],
     [
      "2022-01-01",
@@ -80,15 +80,15 @@
     ],
     [
      "2023-01-01",
-     23900.0
+     23862.0
     ],
     [
      "2024-01-01",
-     28886.0
+     28797.0
     ],
     [
      "2025-01-01",
-     36843.0
+     36702.0
     ]
    ]
   },
@@ -113,11 +113,11 @@
     ],
     [
      "2014-01-01",
-     8173.0
+     8172.0
     ],
     [
      "2015-01-01",
-     7342.0
+     7343.0
     ],
     [
      "2016-01-01",
@@ -149,15 +149,15 @@
     ],
     [
      "2023-01-01",
-     33830.0
+     33822.0
     ],
     [
      "2024-01-01",
-     42250.0
+     42225.0
     ],
     [
      "2025-01-01",
-     52553.0
+     52532.0
     ]
    ]
   },
@@ -186,7 +186,7 @@
     ],
     [
      "2015-01-01",
-     31059.0
+     31060.0
     ],
     [
      "2016-01-01",
@@ -194,15 +194,15 @@
     ],
     [
      "2017-01-01",
-     35299.0
+     35300.0
     ],
     [
      "2018-01-01",
-     41255.0
+     41256.0
     ],
     [
      "2019-01-01",
-     44960.0
+     44961.0
     ],
     [
      "2020-01-01",
@@ -210,23 +210,23 @@
     ],
     [
      "2021-01-01",
-     55025.0
+     55034.0
     ],
     [
      "2022-01-01",
-     59434.0
+     59444.0
     ],
     [
      "2023-01-01",
-     70933.0
+     70948.0
     ],
     [
      "2024-01-01",
-     84204.0
+     84212.0
     ],
     [
      "2025-01-01",
-     109710.0
+     109749.0
     ]
    ]
   }
