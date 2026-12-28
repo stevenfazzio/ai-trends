@@ -24,7 +24,7 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "PutnamBench is every problem from the Putnam undergraduate competition written as a Lean theorem, solved when Lean accepts the proof. FrontierMath asks for automatically checked answers to hard questions, up to research level, that Epoch keeps private; Tier 4 is the hardest few dozen. Epoch corrected 42% of its problems in June 2026 and re-ran every model, placing each at its release date, so the lines start before the benchmark existed. OpenAI funded FrontierMath and has exclusive access to part of it. The Erd\u0151s set is different in kind: problems posed by Paul Erd\u0151s that were still open in August 2026, so each solution, which must be a Lean proof, is new mathematics. PutnamBench lists results reported by each system's makers, dated to when they were added, on budgets from one attempt to over a thousand dollars a problem; the benchmark gains a competition each year, and counts are shown against today's size. Lines end at the newest system tested.",
- "updated": "2026-12-27T13:35:31Z",
+ "updated": "2026-12-28T16:55:20Z",
  "new_data": "2026-12-22",
  "lines": [
   {
@@ -36,51 +36,51 @@
     ],
     [
      "2024-07-24",
-     0.006
+     0.0058
     ],
     [
      "2024-10-21",
-     0.0104
+     0.0102
     ],
     [
      "2025-02-12",
-     0.0119
+     0.0117
     ],
     [
      "2025-04-14",
-     0.0149
+     0.0146
     ],
     [
      "2025-06-03",
-     0.0699
+     0.0687
     ],
     [
      "2025-07-22",
-     0.128
+     0.1257
     ],
     [
      "2025-10-06",
-     0.6875
+     0.6754
     ],
     [
      "2025-12-23",
-     0.744
+     0.731
     ],
     [
      "2025-12-26",
-     0.9479
+     0.9313
     ],
     [
      "2026-01-11",
-     0.994
+     0.9766
     ],
     [
      "2026-08-26",
-     1.0
+     0.9825
     ],
     [
      "2026-12-08",
-     1.0
+     0.9825
     ]
    ],
    "labels": [

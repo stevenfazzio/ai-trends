@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are a fifth to two-fifths of the subfield, depending on the year. Recent years keep growing as indexing catches up. OpenAlex's Artificial Intelligence subfield is broader than its name: it takes in cryptography, quantum information, and logic and type systems alongside machine learning.",
- "updated": "2026-12-27T13:35:33Z",
+ "updated": "2026-12-28T16:55:22Z",
  "new_data": "2026-08-06",
  "lines": [
   {
@@ -60,7 +60,7 @@
     ],
     [
      "2018-01-01",
-     13556.0
+     13555.0
     ],
     [
      "2019-01-01",
@@ -72,7 +72,7 @@
     ],
     [
      "2021-01-01",
-     20786.0
+     20787.0
     ],
     [
      "2022-01-01",
@@ -80,7 +80,7 @@
     ],
     [
      "2023-01-01",
-     23860.0
+     23859.0
     ],
     [
      "2024-01-01",
@@ -88,7 +88,7 @@
     ],
     [
      "2025-01-01",
-     36811.0
+     36813.0
     ]
    ]
   },
@@ -121,7 +121,7 @@
     ],
     [
      "2016-01-01",
-     7410.0
+     7409.0
     ],
     [
      "2017-01-01",
@@ -170,11 +170,11 @@
     ],
     [
      "2011-01-01",
-     26009.0
+     26012.0
     ],
     [
      "2012-01-01",
-     29040.0
+     29041.0
     ],
     [
      "2013-01-01",
@@ -190,11 +190,11 @@
     ],
     [
      "2016-01-01",
-     33467.0
+     33468.0
     ],
     [
      "2017-01-01",
-     35411.0
+     35413.0
     ],
     [
      "2018-01-01",
@@ -206,7 +206,7 @@
     ],
     [
      "2020-01-01",
-     49995.0
+     49997.0
     ],
     [
      "2021-01-01",
@@ -214,19 +214,19 @@
     ],
     [
      "2022-01-01",
-     59627.0
+     59629.0
     ],
     [
      "2023-01-01",
-     71052.0
+     71055.0
     ],
     [
      "2024-01-01",
-     84580.0
+     84584.0
     ],
     [
      "2025-01-01",
-     110458.0
+     110476.0
     ]
    ]
   }
