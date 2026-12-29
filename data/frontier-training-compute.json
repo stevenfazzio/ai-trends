@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "Models are attributed to the country of the first-listed organisation. Compute figures are Epoch's estimates and are frequently revised; only about half of the catalogued models carry a compute estimate at all.",
- "updated": "2026-12-28T16:55:20Z",
+ "updated": "2026-12-29T15:11:53Z",
  "new_data": "2026-12-18",
  "lines": [
   {
@@ -100,15 +100,15 @@
     ],
     [
      "2025-02-17",
-     3.5e+26
+     2.3e+26
     ],
     [
      "2025-02-27",
-     3.8e+26
+     2.5e+26
     ],
     [
      "2025-07-09",
-     5.0000000000001e+26
+     3.00001e+26
     ],
     [
      "2026-09-03",
