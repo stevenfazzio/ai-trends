@@ -9,6 +9,8 @@ from dataclasses import dataclass, field, replace
 # the series -- Plotly renders those as a break in the line rather than
 # interpolating across them.
 Point = tuple[str, float | None]
+# A point of a shaded range is (ISO date, low, high).
+BandPoint = tuple[str, float, float]
 
 
 @dataclass
@@ -30,6 +32,10 @@ class Line:
     # One per point: True draws the marker hollow, for a point less certain
     # than its neighbours.
     hollow: list[bool] | None = None
+    # A range shaded behind the line, for a line that is one choice among
+    # several that could have been drawn. It has dates of its own, because its
+    # edges need not move when the line does, and takes the chart's line shape.
+    band: list[BandPoint] | None = None
     # True when the last point is not a reading but the line held level to the
     # day of the build, to say the latest value still stands. Set by
     # hold_until. That point moves every day, so it never counts as new data.
@@ -44,6 +50,7 @@ class Line:
             points=[*self.points, (when, self.points[-1][1])],
             labels=[*self.labels, ""] if self.labels else self.labels,
             hollow=[*self.hollow, False] if self.hollow else self.hollow,
+            band=[*self.band, (when, *self.band[-1][1:])] if self.band else self.band,
             held=True,
         )
 
@@ -58,6 +65,7 @@ class Line:
             points=reorder(self.points),
             labels=reorder(self.labels),
             hollow=reorder(self.hollow),
+            band=sorted(self.band) if self.band else self.band,
         )
 
     def to_dict(self) -> dict:
@@ -66,6 +74,8 @@ class Line:
             out["labels"] = self.labels
         if self.hollow:
             out["hollow"] = self.hollow
+        if self.band:
+            out["band"] = [list(p) for p in self.band]
         if self.held:
             out["held"] = True
         return out

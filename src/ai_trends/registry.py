@@ -320,13 +320,14 @@ SERIES = [
         title="Least energy for an open model to do a task",
         short_title="Energy per task",
         description=(
-            "Least GPU energy per item among open-weight models released to date that get "
-            "a task right at least a set share of the time. A running minimum, so "
-            "each line steps down only when a more frugal model clears the bar."
+            "Least GPU energy per item among open-weight models released to date that do a "
+            "task at least as well as Mistral-7B did in September 2023. A running minimum, so "
+            "each line steps down only when a more frugal model is as good. The shading is the "
+            "range when the model to match is any of five from 2023."
         ),
         group="environment",
         sources=[ENERGY_PER_TASK],
-        fetch=energy_per_task.least_energy_at_fixed_score,
+        fetch=energy_per_task.least_energy_to_match_2023,
         y=Axis(title="GPU energy per item", log=True, tickformat=".3~r", ticksuffix=" J"),
         line_shape="hv",
         notes=(
@@ -334,10 +335,15 @@ SERIES = [
             "models of up to 15 billion parameters, run on one NVIDIA L40S and metered at "
             "the card. Every model shares today's hardware, so the fall is models becoming "
             "more capable for their size, not chips improving. GPU only and fully batched, "
-            "so a floor on what a real service draws. The tasks, from SQuAD, Banking77 and "
-            "the Berkeley Function-Calling Leaderboard, are not alike: compare the lines' "
-            "slopes, not their heights. A hollow circle is a step within sampling error of "
-            "its bar."
+            "so a floor on what a real service draws. As measured in October 2026, energy has "
+            "fallen 4.2 times for passages (1.7 to 7.0 across the five models), 6.0 for "
+            "messages (2.5 to 11.2) and 7.2 for function calls (7.2 to 48.7). Few models from "
+            "2023 were measured; from the end of that year, where the shading starts, the "
+            "falls are 1.8 (1.7 to 4.1), 6.0 (2.5 to 6.0) and 7.2 (7.2 to 25.1). This way of "
+            "setting the bar was chosen after the results were in. The tasks, from SQuAD, "
+            "Banking77 and the Berkeley Function-Calling Leaderboard, differ in length, so "
+            "the lines' heights are not comparable. A hollow circle is a step too close in "
+            "score to be sure of."
         ),
     ),
     SeriesSpec(
