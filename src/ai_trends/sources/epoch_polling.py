@@ -26,10 +26,12 @@ from ..model import Line
 INDEX_URL = "https://epoch.ai/data/polling"
 _BASE_URL = "https://epoch.ai"
 
-# Epoch's wording is Pew's, word for word. The CSV is keyed on the question id;
-# the verbatim is checked too, so a reworded question cannot quietly extend a
-# line that only means something while the wording holds.
-ATTITUDE_QUESTION = "q1_attitude"
+# Epoch's wording is Pew's, word for word, and the line only means something
+# while that holds, so the question is found by its wording. The id is not
+# stable: Epoch renamed it from q1_attitude in December 2026, in the waves it
+# had already published too. It is still used to catch a reworded question,
+# which must fail rather than quietly drop out of the line.
+ATTITUDE_QUESTION = "us1_ai_feeling"
 ATTITUDE_VERBATIM = (
     "Overall, would you say the increased use of artificial intelligence (AI) in "
     "daily life makes you feel..."
@@ -93,17 +95,23 @@ def _wave_pages() -> list[str]:
 
 
 def _normalised(wording: str) -> str:
-    return " ".join(wording.replace("…", "...").split()).lower()
+    """Wording with case, spacing and closing punctuation set aside.
+
+    The October 2026 wave ends the question "feel..." and November's "feel...?".
+    """
+    return " ".join(wording.split()).lower().rstrip(" .…?")
 
 
 def _full_sample_share(rows: list[dict[str, str]], response: str) -> float | None:
     """The weighted share of all respondents giving `response` to the attitude question."""
     for row in rows:
-        if row.get("question") != ATTITUDE_QUESTION or row.get("demographic") != "full_sample":
+        if row.get("demographic") != "full_sample":
             continue
         wording = row.get("question_verbatim") or ""
         if _normalised(wording) != _normalised(ATTITUDE_VERBATIM):
-            raise ValueError(f"Epoch reworded {ATTITUDE_QUESTION}: {wording!r}")
+            if row.get("question") == ATTITUDE_QUESTION:
+                raise ValueError(f"Epoch reworded {ATTITUDE_QUESTION}: {wording!r}")
+            continue
         if row.get("response") == response:
             share = parse_float(row.get("pct"))
             return round(share, 1) if share is not None else None
@@ -134,5 +142,5 @@ def more_concerned_than_excited() -> list[Line]:
     if not points:
         # The tracker exists, so finding nothing means the page or CSV layout has
         # changed. Failing here keeps the last good data on the chart, with a badge.
-        raise ValueError(f"no wave at {INDEX_URL} carried {ATTITUDE_QUESTION}")
+        raise ValueError(f"no wave at {INDEX_URL} asked the attitude question")
     return [Line("More concerned than excited about AI (Epoch/Ipsos, monthly)", sorted(points))]
