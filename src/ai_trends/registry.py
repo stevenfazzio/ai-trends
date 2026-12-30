@@ -44,6 +44,7 @@ EPOCH_POLLING = Source("Epoch AI — Polling on AI usage", epoch_polling.INDEX_U
 SEC_EDGAR = Source(
     "SEC EDGAR XBRL company facts", "https://www.sec.gov/edgar/sec-api-documentation"
 )
+OPENALEX = Source("OpenAlex", "https://openalex.org", "CC0")
 ENERGY_PER_TASK = Source("llm-energy-per-task", energy_per_task.REPO_URL, "MIT")
 
 
@@ -443,22 +444,51 @@ SERIES = [
         title="AI papers published per year, by country",
         short_title="AI papers by country",
         description=(
-            "Works whose primary topic falls in the Artificial Intelligence subfield, "
+            "Works whose primary topic is in artificial intelligence or computer vision, "
             "counted by the countries of their authors' institutions."
         ),
         group="research",
-        sources=[Source("OpenAlex", "https://openalex.org", "CC0")],
+        sources=[OPENALEX],
         fetch=openalex.ai_publications_by_country,
         y=Axis(title="Papers per year", tickformat=".2s", rangemode="tozero"),
         notes=(
             "A paper with authors in several countries counts once for each, so the "
             "lines are not a partition. 'Rest of world' excludes any paper with a US or "
             "Chinese author. Papers with no country recorded for any author appear in "
-            "none of the lines; they are a fifth to two-fifths of the subfield, "
-            "depending on the year. Recent years keep growing as indexing catches up. "
-            "OpenAlex's Artificial Intelligence subfield is broader than its name: it "
-            "takes in cryptography, quantum information, and logic and type systems "
-            "alongside machine learning."
+            "none of the lines; they are roughly 12% to 30% of the total, depending on "
+            "the year. Recent years keep growing as indexing catches up. The count "
+            "combines two OpenAlex subfields, Artificial Intelligence and Computer "
+            "Vision and Pattern Recognition. China's lead is much larger with vision "
+            "included than without it. Both subfields are broader than their names: "
+            "they also take in topics such as AI ethics, educational technology, "
+            "augmented reality and image encryption."
+        ),
+    ),
+    SeriesSpec(
+        id="ai-top-cited-by-country",
+        title="Share of the most-cited AI papers, by country",
+        short_title="Most-cited papers",
+        description=(
+            "Of each year's AI and computer vision papers that rank in the top 10% by "
+            "citations, the percentage with an author at an institution in each country."
+        ),
+        group="research",
+        sources=[OPENALEX],
+        fetch=openalex.top_cited_share_by_country,
+        y=Axis(title="Share of top-10% papers (%)", tickformat=".1~f", rangemode="tozero"),
+        notes=(
+            "Citations measure attention, not quality, and researchers favour work from "
+            "their own country when citing, most strongly in China (Qiu, Steinwender and "
+            "Azoulay, NBER working paper 32468), which flatters its share here. OpenAlex "
+            "ranks each paper against others of the same type, year and subfield, by "
+            "citations in its publication year and the three after. The latest years are "
+            "still inside that window, so their shares will move. The chart stops a year "
+            "before the paper count does, because the newest papers have had little time to "
+            "be cited. A paper with authors in several countries counts for each, so the "
+            "lines add up to more than 100%. The few percent of top-cited papers with no "
+            "country recorded are left out. The result depends on where the lines are "
+            "drawn: China passes the US later if computer vision is left out, or if only "
+            "the top 1% are counted."
         ),
     ),
     SeriesSpec(
