@@ -1,0 +1,222 @@
+{
+ "id": "ai-top-cited-by-country",
+ "title": "Share of the most-cited AI papers, by country",
+ "short_title": "Most-cited papers",
+ "description": "Of each year's AI and computer vision papers that rank in the top 10% by citations, the percentage with an author at an institution in each country.",
+ "group": "research",
+ "sources": [
+  {
+   "name": "OpenAlex",
+   "url": "https://openalex.org",
+   "license": "CC0"
+  }
+ ],
+ "y": {
+  "title": "Share of top-10% papers (%)",
+  "tickformat": ".1~f",
+  "rangemode": "tozero"
+ },
+ "mode": "recompute",
+ "annotations": true,
+ "line_shape": "linear",
+ "notes": "Citations measure attention, not quality, and researchers favour work from their own country when citing, most strongly in China (Qiu, Steinwender and Azoulay, NBER working paper 32468), which flatters its share here. OpenAlex ranks each paper against others of the same type, year and subfield, by citations in its publication year and the three after. The latest years are still inside that window, so their shares will move. The chart stops a year before the paper count does, because the newest papers have had little time to be cited. A paper with authors in several countries counts for each, so the lines add up to more than 100%. The few percent of top-cited papers with no country recorded are left out. The result depends on where the lines are drawn: China passes the US later if computer vision is left out, or if only the top 1% are counted.",
+ "updated": "2026-12-30T04:06:35Z",
+ "new_data": "2026-12-30",
+ "lines": [
+  {
+   "name": "United States",
+   "points": [
+    [
+     "2010-01-01",
+     30.42933249764964
+    ],
+    [
+     "2011-01-01",
+     30.528643639427127
+    ],
+    [
+     "2012-01-01",
+     28.45031545741325
+    ],
+    [
+     "2013-01-01",
+     29.05219127293469
+    ],
+    [
+     "2014-01-01",
+     28.333333333333332
+    ],
+    [
+     "2015-01-01",
+     29.306634228501917
+    ],
+    [
+     "2016-01-01",
+     28.848122866894197
+    ],
+    [
+     "2017-01-01",
+     32.19529146034228
+    ],
+    [
+     "2018-01-01",
+     33.66050369017728
+    ],
+    [
+     "2019-01-01",
+     31.99094721427145
+    ],
+    [
+     "2020-01-01",
+     31.835371234085464
+    ],
+    [
+     "2021-01-01",
+     29.793696275071632
+    ],
+    [
+     "2022-01-01",
+     27.643095856983713
+    ],
+    [
+     "2023-01-01",
+     27.90126823946543
+    ],
+    [
+     "2024-01-01",
+     27.569542220023592
+    ]
+   ]
+  },
+  {
+   "name": "China",
+   "points": [
+    [
+     "2010-01-01",
+     10.717643371983705
+    ],
+    [
+     "2011-01-01",
+     11.394271272114574
+    ],
+    [
+     "2012-01-01",
+     13.081624605678233
+    ],
+    [
+     "2013-01-01",
+     15.990113128624394
+    ],
+    [
+     "2014-01-01",
+     19.02777777777778
+    ],
+    [
+     "2015-01-01",
+     21.923832693927203
+    ],
+    [
+     "2016-01-01",
+     23.677474402730375
+    ],
+    [
+     "2017-01-01",
+     26.939449222482843
+    ],
+    [
+     "2018-01-01",
+     29.917066118846535
+    ],
+    [
+     "2019-01-01",
+     33.32889569327032
+    ],
+    [
+     "2020-01-01",
+     33.92159334425816
+    ],
+    [
+     "2021-01-01",
+     35.713467048710605
+    ],
+    [
+     "2022-01-01",
+     38.379926794334516
+    ],
+    [
+     "2023-01-01",
+     39.6018000818219
+    ],
+    [
+     "2024-01-01",
+     42.42931618402527
+    ]
+   ]
+  },
+  {
+   "name": "Rest of world",
+   "points": [
+    [
+     "2010-01-01",
+     60.52439151781051
+    ],
+    [
+     "2011-01-01",
+     60.22535804549284
+    ],
+    [
+     "2012-01-01",
+     61.11001577287066
+    ],
+    [
+     "2013-01-01",
+     58.123395760053235
+    ],
+    [
+     "2014-01-01",
+     56.2037037037037
+    ],
+    [
+     "2015-01-01",
+     53.036399363712924
+    ],
+    [
+     "2016-01-01",
+     52.04778156996587
+    ],
+    [
+     "2017-01-01",
+     46.33828511858223
+    ],
+    [
+     "2018-01-01",
+     42.92018565015598
+    ],
+    [
+     "2019-01-01",
+     41.383212407641615
+    ],
+    [
+     "2020-01-01",
+     40.5584268246565
+    ],
+    [
+     "2021-01-01",
+     40.65902578796562
+    ],
+    [
+     "2022-01-01",
+     39.493926051668346
+    ],
+    [
+     "2023-01-01",
+     37.56534387926724
+    ],
+    [
+     "2024-01-01",
+     35.53407663914152
+    ]
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "id": "ai-publications-by-country",
  "title": "AI papers published per year, by country",
  "short_title": "AI papers by country",
- "description": "Works whose primary topic falls in the Artificial Intelligence subfield, counted by the countries of their authors' institutions.",
+ "description": "Works whose primary topic is in artificial intelligence or computer vision, counted by the countries of their authors' institutions.",
  "group": "research",
  "sources": [
   {
@@ -19,8 +19,8 @@
  "mode": "recompute",
  "annotations": true,
  "line_shape": "linear",
- "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are a fifth to two-fifths of the subfield, depending on the year. Recent years keep growing as indexing catches up. OpenAlex's Artificial Intelligence subfield is broader than its name: it takes in cryptography, quantum information, and logic and type systems alongside machine learning.",
- "updated": "2026-12-30T03:44:01Z",
+ "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are roughly 12% to 30% of the total, depending on the year. Recent years keep growing as indexing catches up. The count combines two OpenAlex subfields, Artificial Intelligence and Computer Vision and Pattern Recognition. China's lead is much larger with vision included than without it. Both subfields are broader than their names: they also take in topics such as AI ethics, educational technology, augmented reality and image encryption.",
+ "updated": "2026-12-30T04:06:34Z",
  "new_data": "2026-08-06",
  "lines": [
   {
@@ -28,67 +28,67 @@
    "points": [
     [
      "2010-01-01",
-     7487.0
+     13043.0
     ],
     [
      "2011-01-01",
-     7511.0
+     13499.0
     ],
     [
      "2012-01-01",
-     7705.0
+     13659.0
     ],
     [
      "2013-01-01",
-     8111.0
+     14018.0
     ],
     [
      "2014-01-01",
-     7907.0
+     13996.0
     ],
     [
      "2015-01-01",
-     8531.0
+     14748.0
     ],
     [
      "2016-01-01",
-     9370.0
+     15985.0
     ],
     [
      "2017-01-01",
-     10629.0
+     17688.0
     ],
     [
      "2018-01-01",
-     13555.0
+     21603.0
     ],
     [
      "2019-01-01",
-     15668.0
+     24766.0
     ],
     [
      "2020-01-01",
-     18690.0
+     27959.0
     ],
     [
      "2021-01-01",
-     20787.0
+     30396.0
     ],
     [
      "2022-01-01",
-     20839.0
+     30225.0
     ],
     [
      "2023-01-01",
-     23861.0
+     34289.0
     ],
     [
      "2024-01-01",
-     28763.0
+     40909.0
     ],
     [
      "2025-01-01",
-     36818.0
+     51244.0
     ]
    ]
   },
@@ -97,67 +97,67 @@
    "points": [
     [
      "2010-01-01",
-     10797.0
+     24602.0
     ],
     [
      "2011-01-01",
-     9582.0
+     23227.0
     ],
     [
      "2012-01-01",
-     9087.0
+     21908.0
     ],
     [
      "2013-01-01",
-     8425.0
+     21731.0
     ],
     [
      "2014-01-01",
-     8169.0
+     21134.0
     ],
     [
      "2015-01-01",
-     7349.0
+     20000.0
     ],
     [
      "2016-01-01",
-     7409.0
+     19240.0
     ],
     [
      "2017-01-01",
-     8149.0
+     21762.0
     ],
     [
      "2018-01-01",
-     11087.0
+     28192.0
     ],
     [
      "2019-01-01",
-     14335.0
+     35464.0
     ],
     [
      "2020-01-01",
-     17070.0
+     39660.0
     ],
     [
      "2021-01-01",
-     22220.0
+     50181.0
     ],
     [
      "2022-01-01",
-     27179.0
+     60069.0
     ],
     [
      "2023-01-01",
-     33828.0
+     73987.0
     ],
     [
      "2024-01-01",
-     42232.0
+     91391.0
     ],
     [
      "2025-01-01",
-     52510.0
+     110484.0
     ]
    ]
   },
@@ -166,67 +166,67 @@
    "points": [
     [
      "2010-01-01",
-     25737.0
+     46690.0
     ],
     [
      "2011-01-01",
-     26020.0
+     48826.0
     ],
     [
      "2012-01-01",
-     29044.0
+     53270.0
     ],
     [
      "2013-01-01",
-     28881.0
+     54699.0
     ],
     [
      "2014-01-01",
-     31060.0
+     57983.0
     ],
     [
      "2015-01-01",
-     31139.0
+     59953.0
     ],
     [
      "2016-01-01",
-     33479.0
+     62299.0
     ],
     [
      "2017-01-01",
-     35424.0
+     66418.0
     ],
     [
      "2018-01-01",
-     41222.0
+     75066.0
     ],
     [
      "2019-01-01",
-     44994.0
+     82446.0
     ],
     [
      "2020-01-01",
-     50011.0
+     87845.0
     ],
     [
      "2021-01-01",
-     54946.0
+     96056.0
     ],
     [
      "2022-01-01",
-     59634.0
+     103153.0
     ],
     [
      "2023-01-01",
-     71063.0
+     120329.0
     ],
     [
      "2024-01-01",
-     84620.0
+     140710.0
     ],
     [
      "2025-01-01",
-     110572.0
+     176919.0
     ]
    ]
   }
