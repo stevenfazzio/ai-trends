@@ -108,12 +108,14 @@ needed.
 
 | Series | Source | Licence |
 |---|---|---|
-| Task time horizon | [METR](https://metr.org/time-horizons/) | — |
+| Capabilities index | [Epoch AI — ECI](https://epoch.ai/eci) | CC BY 4.0 |
+| Task time horizon | [METR](https://metr.org/time-horizons/), no longer updated since September 2026 | CC BY 4.0 |
 | Maths problems solved | [Epoch AI — benchmarks](https://epoch.ai/benchmarks) (FrontierMath), [PutnamBench](https://trishullab.github.io/PutnamBench/leaderboard.html) | CC BY 4.0 (Epoch) |
 | Largest known training run, training power draw | [Epoch AI — models](https://epoch.ai/data/ai-models) | CC BY 4.0 |
 | Datacentre power capacity | [Epoch AI — data centers](https://epoch.ai/data/ai-data-centers) | CC BY 4.0 |
 | Compute per watt | [Epoch AI — hardware](https://epoch.ai/data/machine-learning-hardware) | CC BY 4.0 |
 | Cumulative equity raised, annualised revenue | [Epoch AI — companies](https://epoch.ai/data/ai-companies) | CC BY 4.0 |
+| AI chip sales | [Epoch AI — chip sales](https://epoch.ai/data/ai-chip-sales) | CC BY 4.0 |
 | Hyperscaler capex, NVIDIA revenue | [SEC EDGAR XBRL](https://www.sec.gov/edgar/sec-api-documentation) | public domain |
 | Token price index | [OpenRouter](https://openrouter.ai/docs/api-reference/list-available-models) | — |
 | Cheapest model at a fixed ARC-AGI score | [Epoch AI — benchmarks](https://epoch.ai/benchmarks), from the [ARC Prize leaderboard](https://arcprize.org/leaderboard) | CC BY 4.0 |
@@ -122,14 +124,17 @@ needed.
 | AI share of job postings | [Indeed Hiring Lab](https://github.com/hiring-lab/ai-tracker) | Hiring Lab terms |
 | Share of US businesses using AI | [Census Bureau — BTOS](https://www.census.gov/hfp/btos/data_downloads) | public domain |
 | Share of developers using AI tools | [Stack Overflow](https://survey.stackoverflow.co/), [JetBrains](https://blog.jetbrains.com/research/2025/10/state-of-developer-ecosystem-2025/), [DORA](https://dora.dev/research/) | hand-entered, cited per row |
+| Preprints acknowledging AI use | [Epoch AI — AI use in research](https://epoch.ai/data/ai-research-use) | CC BY 4.0 |
 | New repos in proof-assistant languages | [GitHub repository search](https://docs.github.com/en/rest/search/search#search-repositories) | — |
+| Software vulnerabilities | [Epoch AI — cyber vulnerabilities](https://epoch.ai/data/cve), from the [CVE Program](https://www.cve.org/) | CC BY 4.0 |
 | American public opinion | [Pew](https://www.pewresearch.org/topic/internet-technology/emerging-technology/artificial-intelligence/), [Gallup](https://www.gallup.com/topic/artificial-intelligence.aspx), [Epoch AI — Polling on AI usage](https://epoch.ai/data/polling) | hand-entered, cited per row (Pew, Gallup); CC BY 4.0 (Epoch) |
 | Opposition to a nearby data center | [Heatmap Pro / Embold](https://heatmap.news/tag/data-centers), [Gallup](https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx), [Reuters/Ipsos](https://whbl.com/2026/06/11/americans-wary-of-ai-driven-data-center-boom-reuters-ipsos-poll-shows/) | hand-entered, cited per row |
 
 ## Not here yet
 
-**More capability benchmarks.** The group holds two charts, METR's time
-horizons and the maths benchmarks. LMArena's HuggingFace mirror carries dated leaderboard CSVs from May
+**More capability benchmarks.** The group holds three charts: Epoch's
+capabilities index, METR's time horizons, which METR no longer updates, and the
+maths benchmarks. LMArena's HuggingFace mirror carries dated leaderboard CSVs from May
 2023 but stopped updating in August 2025, so Elo history is available but
 stale, and the live source needs work. SWE-bench Verified is reconstructable from per-submission metadata in
 [SWE-bench/experiments](https://github.com/SWE-bench/experiments). ARC-AGI has
