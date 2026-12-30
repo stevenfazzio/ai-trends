@@ -1,0 +1,295 @@
+{
+ "id": "capabilities-index",
+ "title": "Overall capability of the best AI model to date",
+ "short_title": "Capabilities index",
+ "description": "Epoch's index combines a model's scores on about sixty benchmarks into one number. One line follows the best model of any kind, the other the best whose weights anyone can download. Both are running maximums, so they step up only when a new record appears.",
+ "group": "capability",
+ "sources": [
+  {
+   "name": "Epoch AI \u2014 Epoch Capabilities Index",
+   "url": "https://epoch.ai/eci",
+   "license": "CC BY 4.0"
+  }
+ ],
+ "y": {
+  "title": "Epoch Capabilities Index",
+  "tickformat": ".1~f"
+ },
+ "mode": "recompute",
+ "annotations": true,
+ "line_shape": "hv",
+ "notes": "The scale is arbitrary, set so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Equal steps are meant to be equal gains, but a point has no meaning of its own, so the gap is easier to read across than up: how long after one line reaches a height the other follows. Scores are uncertain by two or three points, and Epoch can revise past ones as it adds benchmarks and models. Epoch sees some evidence that open-weight models are tuned harder to benchmarks, which would make the gap look smaller than it is. Models released only to selected users count too. Each model sits at its release date, and the lines end at the newest one scored.",
+ "updated": "2026-12-30T03:43:58Z",
+ "new_data": "2026-12-30",
+ "lines": [
+  {
+   "name": "Best model",
+   "points": [
+    [
+     "2023-02-24",
+     100.5
+    ],
+    [
+     "2023-03-14",
+     122.6
+    ],
+    [
+     "2024-01-25",
+     124.3
+    ],
+    [
+     "2024-02-29",
+     125.9
+    ],
+    [
+     "2024-04-09",
+     126.4
+    ],
+    [
+     "2024-05-13",
+     128.6
+    ],
+    [
+     "2024-06-20",
+     130.0
+    ],
+    [
+     "2024-09-12",
+     135.2
+    ],
+    [
+     "2024-12-17",
+     141.0
+    ],
+    [
+     "2025-02-24",
+     141.3
+    ],
+    [
+     "2025-03-31",
+     144.3
+    ],
+    [
+     "2025-04-16",
+     146.9
+    ],
+    [
+     "2025-06-10",
+     147.3
+    ],
+    [
+     "2025-08-07",
+     150.0
+    ],
+    [
+     "2025-10-07",
+     151.5
+    ],
+    [
+     "2025-11-18",
+     152.7
+    ],
+    [
+     "2025-12-11",
+     157.2
+    ],
+    [
+     "2026-03-05",
+     161.0
+    ],
+    [
+     "2026-04-23",
+     163.1
+    ],
+    [
+     "2026-06-09",
+     163.8
+    ],
+    [
+     "2026-07-24",
+     164.5
+    ],
+    [
+     "2026-09-01",
+     166.6
+    ],
+    [
+     "2026-09-03",
+     169.7
+    ],
+    [
+     "2026-11-09",
+     172.6
+    ],
+    [
+     "2026-12-11",
+     174.5
+    ],
+    [
+     "2026-12-21",
+     177.7
+    ]
+   ],
+   "labels": [
+    "LLaMA-65B",
+    "GPT-4 (Mar 2023)",
+    "GPT-4 Turbo (Nov 2023)",
+    "Claude 3 Opus",
+    "GPT-4 Turbo (Apr 2024)",
+    "GPT-4o (May 2024)",
+    "Claude 3.5 Sonnet",
+    "o1-mini",
+    "o1",
+    "Claude 3.7 Sonnet",
+    "Gemini 2.5 Pro (Mar 2025)",
+    "o3",
+    "o3-pro",
+    "GPT-5",
+    "GPT-5 Pro",
+    "Gemini 3 Pro",
+    "GPT-5.2 Pro",
+    "GPT-5.4 Pro",
+    "GPT-5.5 Pro",
+    "Claude Fable 5",
+    "Claude Opus 5",
+    "Claude Fable 5.1",
+    "GPT-6 Astra",
+    "Claude Fable 5.2",
+    "GPT-6.3 Astra",
+    "GPT-Ada"
+   ]
+  },
+  {
+   "name": "Best open-weight model",
+   "points": [
+    [
+     "2023-02-24",
+     100.5
+    ],
+    [
+     "2023-07-18",
+     104.5
+    ],
+    [
+     "2023-07-20",
+     108.8
+    ],
+    [
+     "2023-11-02",
+     110.2
+    ],
+    [
+     "2023-12-11",
+     113.5
+    ],
+    [
+     "2024-04-17",
+     119.0
+    ],
+    [
+     "2024-04-18",
+     121.6
+    ],
+    [
+     "2024-06-07",
+     122.7
+    ],
+    [
+     "2024-07-23",
+     128.2
+    ],
+    [
+     "2024-12-12",
+     129.7
+    ],
+    [
+     "2024-12-26",
+     131.5
+    ],
+    [
+     "2025-01-20",
+     138.6
+    ],
+    [
+     "2025-05-28",
+     140.8
+    ],
+    [
+     "2025-07-25",
+     143.6
+    ],
+    [
+     "2025-09-29",
+     144.6
+    ],
+    [
+     "2025-11-06",
+     145.8
+    ],
+    [
+     "2025-12-01",
+     146.0
+    ],
+    [
+     "2026-01-27",
+     148.5
+    ],
+    [
+     "2026-04-07",
+     150.4
+    ],
+    [
+     "2026-04-20",
+     151.5
+    ],
+    [
+     "2026-06-16",
+     152.9
+    ],
+    [
+     "2026-07-16",
+     158.5
+    ],
+    [
+     "2026-10-17",
+     158.8
+    ],
+    [
+     "2026-10-23",
+     161.2
+    ],
+    [
+     "2026-12-21",
+     161.2
+    ]
+   ],
+   "labels": [
+    "LLaMA-65B",
+    "Llama 2-70B",
+    "Stable Beluga 2",
+    "Yi-34B",
+    "Mixtral 8x7B",
+    "Mixtral 8x22B",
+    "Llama 3-70B",
+    "Qwen2-72B",
+    "Llama 3.1-405B",
+    "Phi-4",
+    "DeepSeek-V3",
+    "DeepSeek-R1",
+    "DeepSeek-R1 (May 2025)",
+    "Qwen3-235B-A22B-Thinking (Jul 2025)",
+    "DeepSeek-V3.2-Exp",
+    "Kimi K2 Thinking",
+    "DeepSeek-V3.2",
+    "Kimi K2.5",
+    "GLM-5.1",
+    "Kimi K2.6",
+    "GLM-5.2",
+    "Kimi K3",
+    "DeepSeek V4.1 Flash 1017",
+    "Kimi K3.1 Pro",
+    ""
+   ]
+  }
+ ]
+}
