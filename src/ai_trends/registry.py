@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .model import Axis, Group, Line, SeriesSpec, Source
 from .sources import (
+    americans_on_ai,
     arxiv,
     census,
     energy_per_task,
@@ -54,7 +55,7 @@ def _maths_benchmarks() -> list[Line]:
 
 
 def _us_ai_opinion() -> list[Line]:
-    """The hand-entered annual polls, then Epoch's monthly tracker."""
+    """The hand-entered polls, then Epoch's monthly tracker."""
     return manual.us_ai_opinion() + epoch_polling.more_concerned_than_excited()
 
 
@@ -670,8 +671,8 @@ SERIES = [
         short_title="US opinion on AI",
         description=(
             "Repeated poll questions on how the US public feels about AI: Pew's and "
-            "Gallup's, asked about once a year, and the monthly tracker Epoch AI began "
-            "with Ipsos in October 2026."
+            "Gallup's, asked about once a year, YouGov's, asked every few months since "
+            "2024, and the monthly tracker Epoch AI began with Ipsos in October 2026."
         ),
         group="opinion",
         sources=[
@@ -680,14 +681,27 @@ SERIES = [
                 "https://www.pewresearch.org/topic/internet-technology/emerging-technology/artificial-intelligence/",
             ),
             Source("Gallup", "https://www.gallup.com/topic/artificial-intelligence.aspx"),
+            Source(
+                "YouGov",
+                "https://yougov.com/en-us/articles/56157-americans-are-using-ai-more-often-and-are-more-negative-about-its-effects-on-society",
+            ),
             EPOCH_POLLING,
         ],
         fetch=_us_ai_opinion,
         y=Axis(title="% of US adults", tickformat=".0f", rangemode="tozero"),
         notes=(
-            "The Pew and Gallup figures are hand-entered from published releases — neither "
-            "offers a machine-readable feed — with every figure's citation recorded "
-            "alongside it in manual/us-ai-opinion.csv. The Epoch AI line is read from the "
+            "The Pew, Gallup and YouGov figures are hand-entered from published releases — "
+            "none offers a machine-readable feed — with every figure's citation recorded "
+            "alongside it in manual/us-ai-opinion.csv. Pew worded its first reading, in "
+            "2021, differently: it asked about 'artificial intelligence computer programs' "
+            "after a sentence saying what they do, and has asked about 'artificial "
+            "intelligence (AI)' since. Pew reports the two as one trend, but some of the "
+            "change after 2021 could come from the wording. YouGov surveys adult citizens "
+            "from a panel people sign up for, where the other pollsters recruit at random. "
+            "Its June 2024 and December 2026 readings come from its poll with The "
+            "Economist and the rest from its own surveys; those two have the lowest "
+            "positive shares, so part of the latest drop may be the change of survey. "
+            "The Epoch AI line is read from the "
             "CSV Epoch publishes for each wave of its tracker: about 2,000 US adults from "
             "Ipsos' KnowledgePanel, fielded over a few days each month since October 2026, "
             "with each point at the middle of the fieldwork. Epoch asks Pew's question word "
@@ -697,6 +711,41 @@ SERIES = [
             "why the two are never joined up. The lines come from different surveys with "
             "different question wording and sampling, so read the movement within a line "
             "and not the gaps between them."
+        ),
+    ),
+    SeriesSpec(
+        id="americans-on-ai",
+        title="American views on AI, every two weeks",
+        short_title="US opinion, biweekly",
+        description=(
+            "Share of US adults giving four answers in a survey that has asked the same "
+            "questions every two weeks since June 2026: how they feel about AI's growing "
+            "role in society, whether it already escapes its developers' intentions, and "
+            "how much its harms should matter to government."
+        ),
+        group="opinion",
+        sources=[
+            Source(
+                "Americans on AI — Athena Insights, fielded by NORC",
+                americans_on_ai.PAGE_URL,
+                "CC BY 4.0",
+            )
+        ],
+        fetch=americans_on_ai.views_by_wave,
+        y=Axis(title="% of US adults", tickformat=".0f", rangemode="tozero"),
+        notes=(
+            "Each wave interviews about 1,000 to 2,400 adults from AmeriSpeak, a panel NORC "
+            "at the University of Chicago recruits at random, and each point sits at the "
+            "middle of the fieldwork. Margins of error run from about two to five points, "
+            "so a move of a few points between two waves may be noise. Concerned and "
+            "excited each add the 'very' and 'somewhat' answers to one question. The third "
+            "line is the share answering 'already happening' when asked how likely 'AI "
+            "systems behaving in ways their developers did not intend' is over the next 20 "
+            "years; most of the rest call it likely. The fourth is the share calling "
+            "'dealing with harms from artificial intelligence' a top priority for "
+            "government, one of seven issues asked about. Pew and Epoch offer a middle "
+            "answer, equally concerned and excited, and this survey does not, so the "
+            "levels here should not be set against the chart above."
         ),
     ),
     SeriesSpec(
