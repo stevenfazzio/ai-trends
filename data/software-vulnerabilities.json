@@ -24,7 +24,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Counts vulnerabilities published, not flaws created or attacks. AI tools that find bugs are a likely cause of the rise in 2026, but the data does not record how each one was found, and companies may also be disclosing more. Reporting habits differ and change: Linux began assigning its own entries in February 2024 and has since listed thousands of routine fixes. The high-or-critical line starts in 2024 because many earlier entries, nearly two-thirds of those from 2020, have no severity score. The month in progress is left out.",
- "updated": "2026-12-30T04:35:18Z",
+ "updated": "2026-12-30T05:21:19Z",
  "new_data": "2026-12-30",
  "lines": [
   {

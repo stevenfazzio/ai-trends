@@ -2,7 +2,7 @@
  "id": "energy-per-task",
  "title": "Least energy for an open model to do a task",
  "short_title": "Energy per task",
- "description": "Least GPU energy per item among open-weight models released to date that get a task right at least a set share of the time. A running minimum, so each line steps down only when a more frugal model clears the bar.",
+ "description": "Least GPU energy per item among open-weight models released to date that do a task at least as well as Mistral-7B did in September 2023. A running minimum, so each line steps down only when a more frugal model is as good. The shading is the range when the model to match is any of five from 2023.",
  "group": "environment",
  "sources": [
   {
@@ -20,12 +20,12 @@
  "mode": "recompute",
  "annotations": true,
  "line_shape": "hv",
- "notes": "Measured for this site, unlike everything else on it: nearly 80 open-weight models of up to 15 billion parameters, run on one NVIDIA L40S and metered at the card. Every model shares today's hardware, so the fall is models becoming more capable for their size, not chips improving. GPU only and fully batched, so a floor on what a real service draws. The tasks, from SQuAD, Banking77 and the Berkeley Function-Calling Leaderboard, are not alike: compare the lines' slopes, not their heights. A hollow circle is a step within sampling error of its bar.",
- "updated": "2026-12-30T04:34:01Z",
- "new_data": "2026-10-12",
+ "notes": "Measured for this site, unlike everything else on it: nearly 80 open-weight models of up to 15 billion parameters, run on one NVIDIA L40S and metered at the card. Every model shares today's hardware, so the fall is models becoming more capable for their size, not chips improving. GPU only and fully batched, so a floor on what a real service draws. As measured in October 2026, energy has fallen 4.2 times for passages (1.7 to 7.0 across the five models), 6.0 for messages (2.5 to 11.2) and 7.2 for function calls (7.2 to 48.7). Few models from 2023 were measured; from the end of that year, where the shading starts, the falls are 1.8 (1.7 to 4.1), 6.0 (2.5 to 6.0) and 7.2 (7.2 to 25.1). This way of setting the bar was chosen after the results were in. The tasks, from SQuAD, Banking77 and the Berkeley Function-Calling Leaderboard, differ in length, so the lines' heights are not comparable. A hollow circle is a step too close in score to be sure of.",
+ "updated": "2026-12-30T05:17:46Z",
+ "new_data": "2026-12-30",
  "lines": [
   {
-   "name": "Answer from a passage (at least 90% right)",
+   "name": "Answer from a passage",
    "points": [
     [
      "2023-09-27",
@@ -34,10 +34,6 @@
     [
      "2023-11-21",
      3.336
-    ],
-    [
-     "2024-09-18",
-     3.157
     ],
     [
      "2025-02-19",
@@ -63,7 +59,6 @@
    "labels": [
     "Mistral-7B-Instruct-v0.1, 91.4%",
     "stablelm-zephyr-3b, 93.0%",
-    "Llama-3.2-3B-Instruct, 91.0%",
     "Phi-4-mini-instruct, 93.5%",
     "granite-4.0-h-tiny, 94.3%",
     "Ministral-3-3B-Instruct-2512, 91.8%",
@@ -73,66 +68,185 @@
    "hollow": [
     false,
     false,
+    false,
+    false,
     true,
-    false,
-    false,
-    false,
-    false,
+    true,
     false
-   ]
-  },
-  {
-   "name": "Route a customer message (at least 55% right)",
-   "points": [
+   ],
+   "band": [
     [
      "2023-12-11",
-     18.49
+     3.336,
+     8.231
+    ],
+    [
+     "2024-01-30",
+     3.336,
+     7.518
     ],
     [
      "2024-06-04",
+     3.336,
+     6.567
+    ],
+    [
+     "2024-07-16",
+     2.274,
+     6.567
+    ],
+    [
+     "2024-08-16",
+     2.274,
+     4.167
+    ],
+    [
+     "2024-09-17",
+     1.545,
+     4.167
+    ],
+    [
+     "2025-02-19",
+     1.545,
+     3.028
+    ],
+    [
+     "2025-07-10",
+     1.113,
+     3.028
+    ],
+    [
+     "2025-09-16",
+     1.113,
+     2.369
+    ],
+    [
+     "2025-10-31",
+     1.113,
+     2.369
+    ],
+    [
+     "2026-02-28",
+     1.113,
+     2.369
+    ],
+    [
+     "2026-03-02",
+     1.113,
+     2.014
+    ],
+    [
+     "2026-09-06",
+     1.113,
+     2.014
+    ]
+   ]
+  },
+  {
+   "name": "Route a customer message",
+   "points": [
+    [
+     "2023-09-27",
+     18.281
+    ],
+    [
+     "2024-01-30",
+     11.909
+    ],
+    [
+     "2024-07-16",
+     5.202
+    ],
+    [
+     "2025-09-16",
+     3.673
+    ],
+    [
+     "2026-02-28",
+     3.064
+    ],
+    [
+     "2026-09-06",
+     3.064
+    ]
+   ],
+   "labels": [
+    "Mistral-7B-Instruct-v0.1, 48.2%",
+    "Qwen1.5-7B-Chat, 49.9%",
+    "gemma-2-2b-it, 53.1%",
+    "granite-4.0-h-tiny, 52.8%",
+    "Qwen3.5-2B, 48.8%",
+    ""
+   ],
+   "hollow": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "band": [
+    [
+     "2023-12-11",
+     7.654,
+     18.607
+    ],
+    [
+     "2024-01-30",
+     6.13,
+     18.607
+    ],
+    [
+     "2024-06-04",
+     6.13,
+     11.909
+    ],
+    [
+     "2024-07-16",
+     5.202,
+     11.832
+    ],
+    [
+     "2024-09-17",
+     2.615,
      11.832
     ],
     [
      "2025-02-20",
+     2.615,
      8.085
     ],
     [
      "2025-04-27",
+     2.615,
+     6.759
+    ],
+    [
+     "2025-09-16",
+     2.615,
+     6.759
+    ],
+    [
+     "2026-02-28",
+     1.757,
      6.759
     ],
     [
      "2026-03-02",
+     1.757,
      5.015
     ],
     [
      "2026-09-06",
+     1.757,
      5.015
     ]
-   ],
-   "labels": [
-    "Mistral-7B-Instruct-v0.2, 55.5%",
-    "Qwen2-7B-Instruct, 58.9%",
-    "gemma-3-4b-it, 62.1%",
-    "Qwen3-4B, 58.2%",
-    "gemma-4-E2B-it, 62.5%",
-    ""
-   ],
-   "hollow": [
-    true,
-    false,
-    false,
-    false,
-    false,
-    false
    ]
   },
   {
-   "name": "Write a function call (at least 85% right)",
+   "name": "Write a function call",
    "points": [
-    [
-     "2023-07-13",
-     38.243
-    ],
     [
      "2023-09-27",
      12.17
@@ -140,10 +254,6 @@
     [
      "2024-01-30",
      7.199
-    ],
-    [
-     "2024-06-03",
-     2.589
     ],
     [
      "2024-09-17",
@@ -159,22 +269,65 @@
     ]
    ],
    "labels": [
-    "Llama-2-13b-chat-hf, 86.0%",
     "Mistral-7B-Instruct-v0.1, 88.2%",
     "Qwen1.5-4B-Chat, 88.2%",
-    "Qwen2-1.5B-Instruct, 87.5%",
     "Qwen2.5-1.5B-Instruct, 93.8%",
     "Qwen3-0.6B, 88.2%",
     ""
    ],
    "hollow": [
-    true,
-    true,
-    true,
+    false,
     true,
     false,
     true,
     false
+   ],
+   "band": [
+    [
+     "2023-12-11",
+     8.399,
+     12.17
+    ],
+    [
+     "2024-01-30",
+     7.199,
+     7.199
+    ],
+    [
+     "2024-02-08",
+     3.483,
+     7.199
+    ],
+    [
+     "2024-06-03",
+     0.889,
+     7.199
+    ],
+    [
+     "2024-09-17",
+     0.889,
+     2.317
+    ],
+    [
+     "2025-04-27",
+     0.889,
+     1.68
+    ],
+    [
+     "2026-03-31",
+     0.648,
+     1.68
+    ],
+    [
+     "2026-06-24",
+     0.484,
+     1.68
+    ],
+    [
+     "2026-09-06",
+     0.484,
+     1.68
+    ]
    ]
   }
  ]
