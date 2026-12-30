@@ -17,7 +17,6 @@ API = "https://api.openalex.org/works"
 # files vision outside the AI subfield, and China's share is much higher in it,
 # so leaving it out changes which country leads.
 AI_SUBFIELDS = "subfields/1702|subfields/1707"
-CONTACT = "fazzios@gmail.com"
 
 FIRST_YEAR = 2010
 
@@ -55,7 +54,6 @@ def _yearly_counts(*filters: str, last_year: int) -> dict[str, int]:
             ),
             "group_by": "publication_year",
             "per_page": 200,
-            "mailto": CONTACT,
         },
     )
     return {

@@ -10,14 +10,16 @@ from __future__ import annotations
 
 from datetime import date
 
-from ..http import CONTACT, get_json
+from ..http import get_json
 from ..model import Line
 
 COMPANY_FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
 
-# EDGAR wants a plain "name contact-email" user agent and returns 403 for the
-# project's default one, which embeds a URL.
-SEC_HEADERS = {"User-Agent": f"ai-trends {CONTACT}", "Accept-Encoding": "gzip, deflate"}
+# EDGAR returns 403 for the project's default user agent, which embeds a URL. It
+# asks for a contact email in its place but does not insist: the bare name is
+# accepted (checked December 2026). If these charts start failing with a 403,
+# look here first.
+SEC_HEADERS = {"User-Agent": "ai-trends", "Accept-Encoding": "gzip, deflate"}
 
 # Tag preference order. The first tag a company actually reports wins.
 REVENUE_TAGS = (

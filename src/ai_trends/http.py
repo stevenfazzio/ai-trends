@@ -21,8 +21,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-CONTACT = "fazzios@gmail.com"
-USER_AGENT = f"ai-trends/0.1 (+https://github.com/stevenfazzio/ai-trends; {CONTACT})"
+USER_AGENT = "ai-trends/0.1 (+https://github.com/stevenfazzio/ai-trends)"
 
 CACHE_DIR = Path(os.environ.get("AI_TRENDS_CACHE", Path(__file__).resolve().parents[2] / ".cache"))
 # Responses older than this are refetched. CI runs with a cold cache anyway; this
