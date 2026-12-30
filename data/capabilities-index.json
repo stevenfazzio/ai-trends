@@ -19,7 +19,7 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "The scale is arbitrary, set so that Claude 3.5 Sonnet scores 130 and GPT-5 scores 150. Equal steps are meant to be equal gains, but a point has no meaning of its own, so the gap is easier to read across than up: how long after one line reaches a height the other follows. Scores are uncertain by two or three points, and Epoch can revise past ones as it adds benchmarks and models. Epoch sees some evidence that open-weight models are tuned harder to benchmarks, which would make the gap look smaller than it is. Models released only to selected users count too. Each model sits at its release date, and the lines end at the newest one scored.",
- "updated": "2026-12-30T04:06:31Z",
+ "updated": "2026-12-30T04:33:59Z",
  "new_data": "2026-12-30",
  "lines": [
   {

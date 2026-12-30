@@ -1,0 +1,255 @@
+{
+ "id": "americans-on-ai",
+ "title": "American views on AI, every two weeks",
+ "short_title": "US opinion, biweekly",
+ "description": "Share of US adults giving four answers in a survey that has asked the same questions every two weeks since June 2026: how they feel about AI's growing role in society, whether it already escapes its developers' intentions, and how much its harms should matter to government.",
+ "group": "opinion",
+ "sources": [
+  {
+   "name": "Americans on AI \u2014 Athena Insights, fielded by NORC",
+   "url": "https://www.americanson.ai/",
+   "license": "CC BY 4.0"
+  }
+ ],
+ "y": {
+  "title": "% of US adults",
+  "tickformat": ".0f",
+  "rangemode": "tozero"
+ },
+ "mode": "recompute",
+ "annotations": true,
+ "line_shape": "linear",
+ "notes": "Each wave interviews about 1,000 to 2,400 adults from AmeriSpeak, a panel NORC at the University of Chicago recruits at random, and each point sits at the middle of the fieldwork. Margins of error run from about two to five points, so a move of a few points between two waves may be noise. Concerned and excited each add the 'very' and 'somewhat' answers to one question. The third line is the share answering 'already happening' when asked how likely 'AI systems behaving in ways their developers did not intend' is over the next 20 years; most of the rest call it likely. The fourth is the share calling 'dealing with harms from artificial intelligence' a top priority for government, one of seven issues asked about. Pew and Epoch offer a middle answer, equally concerned and excited, and this survey does not, so the levels here should not be set against the chart above.",
+ "updated": "2026-12-30T04:35:19Z",
+ "new_data": "2026-12-30",
+ "lines": [
+  {
+   "name": "Concerned about AI's growing role",
+   "points": [
+    [
+     "2026-06-27",
+     65.6
+    ],
+    [
+     "2026-07-11",
+     66.0
+    ],
+    [
+     "2026-07-25",
+     71.9
+    ],
+    [
+     "2026-08-15",
+     69.2
+    ],
+    [
+     "2026-08-29",
+     69.4
+    ],
+    [
+     "2026-09-12",
+     68.8
+    ],
+    [
+     "2026-09-26",
+     69.0
+    ],
+    [
+     "2026-10-10",
+     69.0
+    ],
+    [
+     "2026-10-24",
+     70.1
+    ],
+    [
+     "2026-11-06",
+     68.2
+    ],
+    [
+     "2026-11-22",
+     70.0
+    ],
+    [
+     "2026-12-05",
+     68.5
+    ],
+    [
+     "2026-12-19",
+     70.0
+    ]
+   ]
+  },
+  {
+   "name": "Excited about AI's growing role",
+   "points": [
+    [
+     "2026-06-27",
+     24.3
+    ],
+    [
+     "2026-07-11",
+     26.7
+    ],
+    [
+     "2026-07-25",
+     19.4
+    ],
+    [
+     "2026-08-15",
+     20.1
+    ],
+    [
+     "2026-08-29",
+     22.0
+    ],
+    [
+     "2026-09-12",
+     21.4
+    ],
+    [
+     "2026-09-26",
+     20.9
+    ],
+    [
+     "2026-10-10",
+     21.1
+    ],
+    [
+     "2026-10-24",
+     20.7
+    ],
+    [
+     "2026-11-06",
+     22.1
+    ],
+    [
+     "2026-11-22",
+     22.1
+    ],
+    [
+     "2026-12-05",
+     20.7
+    ],
+    [
+     "2026-12-19",
+     22.7
+    ]
+   ]
+  },
+  {
+   "name": "AI already acts in unintended ways",
+   "points": [
+    [
+     "2026-06-27",
+     27.8
+    ],
+    [
+     "2026-07-11",
+     32.4
+    ],
+    [
+     "2026-07-25",
+     34.7
+    ],
+    [
+     "2026-08-15",
+     37.5
+    ],
+    [
+     "2026-08-29",
+     35.6
+    ],
+    [
+     "2026-09-12",
+     38.5
+    ],
+    [
+     "2026-09-26",
+     41.6
+    ],
+    [
+     "2026-10-10",
+     43.0
+    ],
+    [
+     "2026-10-24",
+     42.6
+    ],
+    [
+     "2026-11-06",
+     40.9
+    ],
+    [
+     "2026-11-22",
+     47.4
+    ],
+    [
+     "2026-12-05",
+     47.0
+    ],
+    [
+     "2026-12-19",
+     48.4
+    ]
+   ]
+  },
+  {
+   "name": "AI's harms should be a top priority",
+   "points": [
+    [
+     "2026-06-27",
+     37.6
+    ],
+    [
+     "2026-07-11",
+     39.6
+    ],
+    [
+     "2026-07-25",
+     41.4
+    ],
+    [
+     "2026-08-15",
+     38.6
+    ],
+    [
+     "2026-08-29",
+     36.4
+    ],
+    [
+     "2026-09-12",
+     43.5
+    ],
+    [
+     "2026-09-26",
+     43.0
+    ],
+    [
+     "2026-10-10",
+     38.6
+    ],
+    [
+     "2026-10-24",
+     40.7
+    ],
+    [
+     "2026-11-06",
+     34.9
+    ],
+    [
+     "2026-11-22",
+     48.0
+    ],
+    [
+     "2026-12-05",
+     46.8
+    ],
+    [
+     "2026-12-19",
+     49.8
+    ]
+   ]
+  }
+ ]
+}
