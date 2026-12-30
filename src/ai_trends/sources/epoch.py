@@ -1,9 +1,11 @@
 """Epoch AI's curated datasets.
 
 Epoch publishes plain CSVs with no key required. Several of the charts here come
-from different files in that collection: notable models, ML hardware, datacentre
-build timelines, company funding rounds and revenue reports, and the benchmark
-results they gather from other people's leaderboards.
+from different files in that collection: notable models, ML hardware, chip sales,
+datacentre build timelines, company funding rounds and revenue reports, the
+benchmark results they gather from other people's leaderboards and the index they
+build from those, and two trackers of AI's effects: published software
+vulnerabilities, and papers that acknowledge using AI.
 """
 
 from __future__ import annotations
@@ -21,6 +23,9 @@ FUNDING_ROUNDS_CSV = "https://epoch.ai/data/ai_companies_funding_rounds.csv"
 REVENUE_REPORTS_CSV = "https://epoch.ai/data/ai_companies_revenue_reports.csv"
 # One archive holding a CSV per benchmark.
 BENCHMARK_DATA_ZIP = "https://epoch.ai/data/benchmark_data.zip"
+AI_CHIP_SALES_ZIP = "https://epoch.ai/data/ai_chip_sales.zip"
+VULNERABILITIES_CSV = "https://epoch.ai/data/cve/cve_monthly_by_cna.csv"
+RESEARCH_USE_CSV = "https://epoch.ai/data/ai_research_use_monthly.csv"
 
 # Epoch uses ISO long-form country names.
 _REGIONS = {
@@ -227,6 +232,80 @@ def frontiermath_best_scores() -> list[Line]:
     return lines
 
 
+def capabilities_index() -> list[Line]:
+    """Highest Epoch Capabilities Index to date, for any model and for open-weight ones.
+
+    Both lines hold out to the newest model Epoch has scored, not to today: a
+    flat stretch past that would claim measurements nobody has made.
+    """
+    entries: dict[str, list[tuple[str, float, str]]] = {
+        "Best model": [],
+        "Best open-weight model": [],
+    }
+    for row in get_zipped_csv(BENCHMARK_DATA_ZIP, "epoch_capabilities_index/eci_scores.csv"):
+        released = _iso_date(row.get("date"))
+        score = parse_float(row.get("eci"))
+        name = (row.get("Display name") or "").strip()
+        if not released or score is None or not name:
+            continue
+        entry = (released, round(score, 1), name)
+        entries["Best model"].append(entry)
+        if row.get("Accessibility group") == "Open weights":
+            entries["Best open-weight model"].append(entry)
+
+    missing = [name for name, found in entries.items() if not found]
+    if missing:
+        raise ValueError(f"no scores in Epoch's capabilities index for: {', '.join(missing)}")
+    latest = max(when for when, _, _ in entries["Best model"])
+    return [record_line(name, found, latest) for name, found in entries.items()]
+
+
+# Designers with a line of their own, as Epoch names them and as shown. Any
+# others it tracks count towards the total only: Cambricon, the one left out so
+# far, has sold a fifth of a percent of it.
+_CHIP_DESIGNERS = {
+    "Nvidia": "NVIDIA",
+    "Google": "Google",
+    "AMD": "AMD",
+    "Amazon": "Amazon",
+    "Huawei": "Huawei",
+}
+
+
+def cumulative_chip_sales() -> list[Line]:
+    """Computing power of the AI chips sold to date, by designer and in all.
+
+    Epoch flags a quarter it has only partly counted, and those are left out.
+    """
+    sold: dict[str, dict[str, float]] = defaultdict(dict)
+    for row in get_zipped_csv(AI_CHIP_SALES_ZIP, "cumulative_timelines_by_designer.csv"):
+        designer = (row.get("Chip manufacturer") or "").strip()
+        quarter_end = _iso_date(row.get("End date"))
+        h100e = parse_float(row.get("Compute estimate in H100e (median)"))
+        if (row.get("Incomplete") or "").strip():
+            continue
+        if designer and quarter_end and h100e is not None:
+            sold[designer][quarter_end] = h100e
+
+    missing = [designer for designer in _CHIP_DESIGNERS if designer not in sold]
+    if missing:
+        raise ValueError(f"no chip sales from Epoch for: {', '.join(missing)}")
+
+    # Designers are counted from different quarters and updated at different
+    # times. The total stops at the last quarter all of them reach, and a gap in
+    # the middle of one raises KeyError here rather than denting the total.
+    last_full = min(max(quarters) for quarters in sold.values())
+    ends = sorted({end for quarters in sold.values() for end in quarters if end <= last_full})
+    total = [
+        (end, sum(quarters[end] for quarters in sold.values() if min(quarters) <= end))
+        for end in ends
+    ]
+    return [
+        Line("All tracked designers", total),
+        *(Line(label, sorted(sold[name].items())) for name, label in _CHIP_DESIGNERS.items()),
+    ]
+
+
 def datacenter_power_capacity() -> list[Line]:
     """Total power capacity of the AI datacentres Epoch tracks.
 
@@ -318,3 +397,67 @@ def annualized_revenue() -> list[Line]:
         if len(points) >= _MIN_REVENUE_REPORTS
     ]
     return sorted(lines, key=lambda line: -line.points[-1][1])
+
+
+# Before 2024 too many records carry no severity score for the rated ones to be
+# counted fairly: 64% of 2020's, and 20 to 41% in each month of late 2023. Since
+# then it has been about 6%.
+_SEVERITY_FROM = "2024-01"
+
+
+def published_vulnerabilities() -> list[Line]:
+    """Software vulnerabilities published each month, in all and rated high or critical."""
+    published: dict[str, float] = defaultdict(float)
+    severe: dict[str, float] = defaultdict(float)
+    for row in get_csv(VULNERABILITIES_CSV):
+        month = (row.get("month") or "").strip()
+        count = parse_float(row.get("count"))
+        if len(month) != 7 or count is None:
+            continue
+        published[month] += count
+        if row.get("severity") in ("HIGH", "CRITICAL"):
+            severe[month] += count
+    if not published or not severe:
+        raise ValueError(f"no monthly counts by severity at {VULNERABILITIES_CSV}")
+
+    # Epoch adds to the file daily, so its newest month is still filling up. It
+    # is finished once a later one appears.
+    in_progress = max(published)
+    return [
+        Line(name, sorted((f"{m}-01", n) for m, n in counts.items() if first <= m < in_progress))
+        for name, counts, first in (
+            ("All published", published, ""),
+            ("Rated high or critical", severe, _SEVERITY_FROM),
+        )
+    ]
+
+
+_RESEARCH_FIELDS = {
+    "math": "Mathematics",
+    "stat": "Statistics",
+    "physics": "Physics",
+    "biology": "Biology",
+}
+# Biology is counted from 2020, the other three from here.
+_RESEARCH_FROM = "2023-01"
+
+
+def papers_acknowledging_ai() -> list[Line]:
+    """Share of each field's new preprints whose authors acknowledge using an LLM."""
+    this_month = date.today().isoformat()[:7]
+    shares: dict[str, list[tuple[str, float]]] = {field: [] for field in _RESEARCH_FIELDS}
+    for row in get_csv(RESEARCH_USE_CSV):
+        field = row.get("field")
+        month = (row.get("period") or "").strip()
+        # A row with no subfield is the whole field's.
+        if field not in shares or row.get("subfield") or not _RESEARCH_FROM <= month < this_month:
+            continue
+        examined = parse_float(row.get("examined"))
+        acknowledged = parse_float(row.get("acknowledged"))
+        if examined and acknowledged is not None:
+            shares[field].append((f"{month}-01", round(100 * acknowledged / examined, 2)))
+
+    missing = [field for field, points in shares.items() if not points]
+    if missing:
+        raise ValueError(f"no monthly totals at {RESEARCH_USE_CSV} for: {', '.join(missing)}")
+    return [Line(label, sorted(shares[field])) for field, label in _RESEARCH_FIELDS.items()]

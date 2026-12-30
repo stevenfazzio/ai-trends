@@ -97,6 +97,35 @@ GROUPS = [
 
 SERIES = [
     SeriesSpec(
+        id="capabilities-index",
+        title="Overall capability of the best AI model to date",
+        short_title="Capabilities index",
+        description=(
+            "Epoch's index combines a model's scores on about sixty benchmarks into one "
+            "number. One line follows the best model of any kind, the other the best whose "
+            "weights anyone can download. Both are running maximums, so they step up only "
+            "when a new record appears."
+        ),
+        group="capability",
+        sources=[
+            Source("Epoch AI — Epoch Capabilities Index", "https://epoch.ai/eci", "CC BY 4.0")
+        ],
+        fetch=epoch.capabilities_index,
+        y=Axis(title="Epoch Capabilities Index", tickformat=".1~f"),
+        line_shape="hv",
+        notes=(
+            "The scale is arbitrary, set so that Claude 3.5 Sonnet scores 130 and GPT-5 "
+            "scores 150. Equal steps are meant to be equal gains, but a point has no meaning "
+            "of its own, so the gap is easier to read across than up: how long after one line "
+            "reaches a height the other follows. Scores are uncertain by two or three points, "
+            "and Epoch can revise past ones as it adds benchmarks and models. Epoch sees some "
+            "evidence that open-weight models are tuned harder to benchmarks, which would "
+            "make the gap look smaller than it is. Models released only to selected users "
+            "count too. Each model sits at its release date, and the lines end at the newest "
+            "one scored."
+        ),
+    ),
+    SeriesSpec(
         id="task-time-horizon",
         title="Longest task a frontier model can complete",
         short_title="Task time horizon",
@@ -116,8 +145,8 @@ SERIES = [
             "about other kinds of work. Each estimate is fitted from a model's pass rate "
             "across tasks of different lengths and is loose: the top of METR's confidence "
             "interval is typically three or four times the bottom, and more for the "
-            "latest record-holders. METR measures a selection of models, so the lines end "
-            "at the last one measured rather than today."
+            "latest record-holders. METR stopped updating these figures in September 2026, "
+            "so the lines end at the last model it measured, from April that year."
         ),
     ),
     SeriesSpec(
@@ -190,6 +219,31 @@ SERIES = [
             "Capex covers all property and equipment, not only AI hardware. Companies "
             "that file year-to-date cumulatives have their quarters recovered by "
             "differencing, and fiscal quarters do not align across companies."
+        ),
+    ),
+    SeriesSpec(
+        id="ai-chip-sales",
+        title="Computing power of AI chips sold to date, by designer",
+        short_title="AI chip sales",
+        description=(
+            "Running total of the AI chips each company has sold or put to its own use, "
+            "counted by computing power: an H100 equivalent is the speed of one NVIDIA H100."
+        ),
+        group="compute",
+        sources=[
+            Source("Epoch AI — AI Chip Sales", "https://epoch.ai/data/ai-chip-sales", "CC BY 4.0")
+        ],
+        fetch=epoch.cumulative_chip_sales,
+        y=Axis(title="H100 equivalents", tickformat=".3~s", rangemode="tozero"),
+        notes=(
+            "Epoch's estimates, pieced together from company filings, analysts and press "
+            "reports; most companies do not publish chip sales. Each designer's total is "
+            "uncertain by roughly 15 to 20%. Speed is peak 8-bit throughput, as quoted for "
+            "the chip rather than measured on real work. The count opens with NVIDIA in 2022, "
+            "adds Google late that year and the rest in 2024, so sales before then are "
+            "missing, and chips since retired are not taken out. The total also includes "
+            "Cambricon, whose sales are too small to draw. Quarters Epoch has only partly "
+            "counted are left out."
         ),
     ),
     SeriesSpec(
@@ -499,6 +553,36 @@ SERIES = [
         ),
     ),
     SeriesSpec(
+        id="papers-acknowledging-ai",
+        title="Preprints whose authors acknowledge using AI, by field",
+        short_title="AI use in papers",
+        description=(
+            "Share of each month's new preprints that say a large language model was used, "
+            "for anything from polishing the writing to doing the research. Mathematics, "
+            "statistics and physics are counted on arXiv, biology on bioRxiv."
+        ),
+        group="adoption",
+        sources=[
+            Source(
+                "Epoch AI — AI use in research",
+                "https://epoch.ai/data/ai-research-use",
+                "CC BY 4.0",
+            )
+        ],
+        fetch=epoch.papers_acknowledging_ai,
+        y=Axis(title="Share of preprints (%)", tickformat=".1~f", rangemode="tozero"),
+        notes=(
+            "This is what authors say, not what they do, so the lines follow changing habits "
+            "of disclosure as well as changing use. arXiv has asked authors to report "
+            "significant use of generative AI since January 2023, so no new rule explains the "
+            "rise in 2026. But in May 2026 it threatened a year's ban for papers containing "
+            "unchecked AI output, which may have prompted more authors to say so. An AI "
+            "model reads each paper to decide; an Epoch researcher agreed with 95% of a "
+            "sample of its decisions. Epoch reads the latest version of a paper but counts it "
+            "in the month it first appeared, so past months can rise."
+        ),
+    ),
+    SeriesSpec(
         id="proof-assistant-repos",
         title="New GitHub repositories written for a proof assistant",
         short_title="Proof-assistant repos",
@@ -522,6 +606,32 @@ SERIES = [
             "as a hump, as in Lean in early 2020. GitHub gives a repository a language "
             "only once code is pushed to it, so the latest months can still rise. "
             "Nothing here says who or what wrote the code."
+        ),
+    ),
+    SeriesSpec(
+        id="software-vulnerabilities",
+        title="Software vulnerabilities published each month",
+        short_title="Vulnerabilities",
+        description=(
+            "Security flaws added each month to the CVE list, the public catalogue that "
+            "software makers and researchers report to, and those among them rated high or "
+            "critical."
+        ),
+        group="adoption",
+        sources=[
+            Source("Epoch AI — Cyber vulnerabilities", "https://epoch.ai/data/cve", "CC BY 4.0"),
+            Source("CVE Program", "https://www.cve.org/"),
+        ],
+        fetch=epoch.published_vulnerabilities,
+        y=Axis(title="Vulnerabilities per month", tickformat=",", rangemode="tozero"),
+        notes=(
+            "Counts vulnerabilities published, not flaws created or attacks. AI tools that "
+            "find bugs are a likely cause of the rise in 2026, but the data does not record "
+            "how each one was found, and companies may also be disclosing more. Reporting "
+            "habits differ and change: Linux began assigning its own entries in February "
+            "2024 and has since listed thousands of routine fixes. The high-or-critical line "
+            "starts in 2024 because many earlier entries, nearly two-thirds of those from "
+            "2020, have no severity score. The month in progress is left out."
         ),
     ),
     SeriesSpec(
