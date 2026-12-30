@@ -36,7 +36,8 @@ Sources differ in whether they hand you history, and the pipeline treats them
 differently:
 
 - **`recompute`** — the upstream holds the full history (Epoch, METR, SEC,
-  Census, OpenAlex, arXiv, GitHub, Indeed, PutnamBench, llm-energy-per-task).
+  Census, OpenAlex, arXiv, GitHub, Indeed, PutnamBench, Americans on AI,
+  llm-energy-per-task).
   Every run rebuilds the series from scratch, so upstream revisions flow
   through.
 - **`append`** — the upstream only exposes a current value (OpenRouter pricing).
@@ -64,10 +65,11 @@ per figure, each carrying the source and URL it came from. The loader refuses a
 row without a URL. If a number can't be traced to a published release, it
 doesn't belong in the file.
 
-The one pollster with a feed is Epoch AI, whose monthly tracker with Ipsos
-publishes a CSV per wave. The build discovers each wave from the tracker's page
-and reads it like any other upstream, on the same chart as the hand-entered Pew
-and Gallup lines.
+Two polls do have a feed, and the build reads them like any other upstream. Epoch
+AI's monthly tracker with Ipsos publishes a CSV per wave, discovered from the
+tracker's page and drawn on the same chart as the hand-entered Pew, Gallup and
+YouGov lines. Americans on AI, fielded every two weeks by NORC, publishes a TSV
+of every wave to date behind each of its charts, and has a chart of its own.
 
 ## Running it locally
 
@@ -127,7 +129,8 @@ needed.
 | Preprints acknowledging AI use | [Epoch AI — AI use in research](https://epoch.ai/data/ai-research-use) | CC BY 4.0 |
 | New repos in proof-assistant languages | [GitHub repository search](https://docs.github.com/en/rest/search/search#search-repositories) | — |
 | Software vulnerabilities | [Epoch AI — cyber vulnerabilities](https://epoch.ai/data/cve), from the [CVE Program](https://www.cve.org/) | CC BY 4.0 |
-| American public opinion | [Pew](https://www.pewresearch.org/topic/internet-technology/emerging-technology/artificial-intelligence/), [Gallup](https://www.gallup.com/topic/artificial-intelligence.aspx), [Epoch AI — Polling on AI usage](https://epoch.ai/data/polling) | hand-entered, cited per row (Pew, Gallup); CC BY 4.0 (Epoch) |
+| American public opinion | [Pew](https://www.pewresearch.org/topic/internet-technology/emerging-technology/artificial-intelligence/), [Gallup](https://www.gallup.com/topic/artificial-intelligence.aspx), [YouGov](https://yougov.com/en-us/articles/56157-americans-are-using-ai-more-often-and-are-more-negative-about-its-effects-on-society), [Epoch AI — Polling on AI usage](https://epoch.ai/data/polling) | hand-entered, cited per row (Pew, Gallup, YouGov); CC BY 4.0 (Epoch) |
+| American views on AI, every two weeks | [Americans on AI](https://www.americanson.ai/) | CC BY 4.0 |
 | Opposition to a nearby data center | [Heatmap Pro / Embold](https://heatmap.news/tag/data-centers), [Gallup](https://news.gallup.com/poll/709772/americans-oppose-data-centers-area.aspx), [Reuters/Ipsos](https://whbl.com/2026/06/11/americans-wary-of-ai-driven-data-center-boom-reuters-ipsos-poll-shows/) | hand-entered, cited per row |
 
 ## Not here yet
