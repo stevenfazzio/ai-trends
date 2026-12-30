@@ -54,6 +54,11 @@ function pointMarkers(line) {
   return { size: line.labels.map((label) => (label ? 7 : 0)), opacity: 1, line: { width: 0 } };
 }
 
+/* Hiding a line from the legend has to hide its shading too, which Plotly does
+ * for traces in one group. Only shaded lines get one, because groups are laid
+ * out differently in the legend and take room from the plot on a phone. */
+const legendGroup = (line) => (line.band ? line.name : undefined);
+
 /* Hollow points are drawn as a second layer over the line's own markers,
  * filled with the card's colour so the line does not show through. Styling
  * them on the line itself would hand the legend whatever its first point is. */
@@ -66,9 +71,30 @@ function hollowOverlay(line, colour, palette) {
     x: at.map((i) => line.points[i][0]),
     y: at.map((i) => line.points[i][1]),
     marker: { size: 7, color: palette.panel, line: { color: colour, width: 1.5 } },
+    legendgroup: legendGroup(line),
     showlegend: false,
     hoverinfo: 'skip',
   }];
+}
+
+/* A shaded range is two unseen lines with the space between them filled. The
+ * pair must stay together, lower edge first: Plotly fills to the trace before.
+ * Two hex digits on the end of a colour are its opacity. */
+const BAND_OPACITY = '1f';
+
+function bandTraces(line, colour, series) {
+  if (!line.band) return [];
+  const edge = (side) => ({
+    type: 'scatter',
+    mode: 'lines',
+    x: line.band.map((p) => p[0]),
+    y: line.band.map((p) => p[side]),
+    line: { width: 0, shape: series.line_shape || 'linear' },
+    legendgroup: legendGroup(line),
+    showlegend: false,
+    hoverinfo: 'skip',
+  });
+  return [edge(1), { ...edge(2), fill: 'tonexty', fillcolor: colour + BAND_OPACITY }];
 }
 
 function traces(series) {
@@ -76,12 +102,17 @@ function traces(series) {
   const format = (series.y || {}).tickformat;
   const palette = theme();
 
-  return series.lines.flatMap((line, i) => {
+  /* Every range goes under every line, so none of them tints a line. */
+  const bands = series.lines.flatMap((line, i) =>
+    bandTraces(line, colourFor(line.name, i), series));
+
+  const lines = series.lines.flatMap((line, i) => {
     const colour = colourFor(line.name, i);
     const trace = {
       type: 'scatter',
       mode: dense ? 'lines' : 'lines+markers',
       name: line.name,
+      legendgroup: legendGroup(line),
       x: line.points.map((p) => p[0]),
       y: line.points.map((p) => p[1]),
       text: line.labels && line.labels.map((label) => (label ? ` \u00b7 ${label}` : '')),
@@ -94,6 +125,7 @@ function traces(series) {
     };
     return [trace, ...hollowOverlay(line, colour, palette)];
   });
+  return [...bands, ...lines];
 }
 
 /* One label per decade suits a series spanning many of them, and leaves one
@@ -201,7 +233,7 @@ function layoutFor(series, logScale) {
     hovermode: 'x unified',
     hoverlabel: { align: 'left' },
     showlegend: series.lines.length > 1,
-    legend: { orientation: 'h', y: -0.14, x: 0, font: { size: 12 } },
+    legend: { orientation: 'h', y: -0.14, x: 0, font: { size: 12 }, tracegroupgap: 0 },
     xaxis: {
       type: 'date',
       range: extent ? paddedRange(extent) : undefined,

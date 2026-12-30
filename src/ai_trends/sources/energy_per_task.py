@@ -12,12 +12,12 @@ from __future__ import annotations
 from collections import defaultdict
 
 from ..http import get_csv, parse_float
-from ..model import Line
+from ..model import BandPoint, Line
 
 REPO_URL = "https://github.com/stevenfazzio/llm-energy-per-task"
 _RESULTS = "https://raw.githubusercontent.com/stevenfazzio/llm-energy-per-task/main/results"
-# One row per step of every line, for every score bar from 0.05 to 0.95.
-FRONTIER_CSV = f"{_RESULTS}/frontier.csv"
+# One row per step of every line: one line per task and 2023 model to match.
+MATCHED_CSV = f"{_RESULTS}/matched.csv"
 # One row per model and task. Read only for the date of the newest model.
 SUMMARY_CSV = f"{_RESULTS}/summary.csv"
 
@@ -28,35 +28,51 @@ _TASKS = {
 }
 
 
-def least_energy_at_fixed_score() -> list[Line]:
-    """One line per task: least energy among models at or above a score bar.
+def _range_across(lines: list[list[dict]], until: str) -> list[BandPoint]:
+    """The least and most energy on any of several lines, at each date one moves.
 
-    The repository publishes every bar from 5% to 95% and marks two per task
-    for charting. This takes the one it calls "2023", the highest bar that some
-    model released in 2023 clears, because that line runs the length of the
-    dataset. A step whose score is within sampling error of the bar is drawn
-    hollow. Near misses, which the file also records, are left out.
+    It opens when the last of the lines does. Any earlier, an edge would move
+    because a line had joined, not because energy had fallen.
     """
-    steps: dict[tuple[str, float], list[dict]] = defaultdict(list)
-    for row in get_csv(FRONTIER_CSV):
-        bar = parse_float(row.get("bar"))
-        joules = parse_float(row.get("joules_per_item"))
-        charted = "2023" in (row.get("chart") or "").split("+")
-        if row.get("task") not in _TASKS or not charted or bar is None or not joules:
+    opens = max(rows[0]["date"] for rows in lines)
+    dates = sorted({row["date"] for rows in lines for row in rows if row["date"] >= opens})
+    if dates[-1] != until:
+        dates.append(until)
+
+    def level(rows: list[dict], when: str) -> float:
+        return [float(row["joules_per_item"]) for row in rows if row["date"] <= when][-1]
+
+    levels = [(when, [level(rows, when) for rows in lines]) for when in dates]
+    return [(when, round(min(at), 3), round(max(at), 3)) for when, at in levels]
+
+
+def least_energy_to_match_2023() -> list[Line]:
+    """One line per task: least energy among models at least as good as a 2023 one.
+
+    The repository draws a line for each of five 2023 models and names one of
+    them the headline. The headline is the line here, and the shading is the
+    range across all five. A step too close to the 2023 model's score to be
+    sure of is drawn hollow. Near misses, which the file also records, are left
+    out.
+    """
+    steps: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for row in get_csv(MATCHED_CSV):
+        if row.get("task") not in _TASKS or not parse_float(row.get("joules_per_item")):
             continue
         if row.get("kind") != "near_miss":
-            steps[row["task"], bar].append(row)
-    if not steps:
-        return []
+            steps[row["task"]][row["reference"]].append(row)
 
     # Hold each line out to the newest model measured, not to today: a flat
     # stretch past that would claim measurements nobody has made.
     latest = max(row["released"] for row in get_csv(SUMMARY_CSV) if row.get("released"))
 
     lines = []
-    for task, bar in sorted(steps, key=lambda key: list(_TASKS).index(key[0])):
-        rows = sorted(steps[task, bar], key=lambda row: row["released"])
-        points = [(row["released"], round(float(row["joules_per_item"]), 3)) for row in rows]
+    for task, name in _TASKS.items():
+        by_reference = [sorted(rows, key=lambda row: row["date"]) for rows in steps[task].values()]
+        rows = next((rows for rows in by_reference if rows[0]["headline"] == "yes"), None)
+        if rows is None:
+            continue
+        points = [(row["date"], round(float(row["joules_per_item"]), 3)) for row in rows]
         # The model without its publisher, and what it scored.
         labels = [f"{row['model'].split('/')[-1]}, {float(row['score']):.1%}" for row in rows]
         hollow = [row["kind"] == "step_straddling" for row in rows]
@@ -64,6 +80,6 @@ def least_energy_at_fixed_score() -> list[Line]:
             points.append((latest, points[-1][1]))
             labels.append("")
             hollow.append(False)
-        name = f"{_TASKS[task]} (at least {bar:.0%} right)"
-        lines.append(Line(name, points, labels=labels, hollow=hollow))
+        band = _range_across(by_reference, latest)
+        lines.append(Line(name, points, labels=labels, hollow=hollow, band=band))
     return lines
