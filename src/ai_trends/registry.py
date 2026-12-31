@@ -317,8 +317,8 @@ SERIES = [
     ),
     SeriesSpec(
         id="energy-per-task",
-        title="Least energy for an open model to do a task",
-        short_title="Energy per task",
+        title="Least energy for an open model to do a short task",
+        short_title="Energy per short task",
         description=(
             "Least GPU energy per item among open-weight models released to date that do a "
             "task at least as well as Mistral-7B did in September 2023. A running minimum, so "
@@ -327,23 +327,54 @@ SERIES = [
         ),
         group="environment",
         sources=[ENERGY_PER_TASK],
-        fetch=energy_per_task.least_energy_to_match_2023,
+        fetch=energy_per_task.least_energy_short_answers,
         y=Axis(title="GPU energy per item", log=True, tickformat=".3~r", ticksuffix=" J"),
         line_shape="hv",
         notes=(
-            "Measured for this site, unlike everything else on it: nearly 80 open-weight "
-            "models of up to 15 billion parameters, run on one NVIDIA L40S and metered at "
-            "the card. Every model shares today's hardware, so the fall is models becoming "
-            "more capable for their size, not chips improving. GPU only and fully batched, "
-            "so a floor on what a real service draws. As measured in October 2026, energy has "
-            "fallen 4.2 times for passages (1.7 to 7.0 across the five models), 6.0 for "
-            "messages (2.5 to 11.2) and 7.2 for function calls (7.2 to 48.7). Few models from "
-            "2023 were measured; from the end of that year, where the shading starts, the "
-            "falls are 1.8 (1.7 to 4.1), 6.0 (2.5 to 6.0) and 7.2 (7.2 to 25.1). This way of "
-            "setting the bar was chosen after the results were in. The tasks, from SQuAD, "
-            "Banking77 and the Berkeley Function-Calling Leaderboard, differ in length, so "
-            "the lines' heights are not comparable. A hollow circle is a step too close in "
-            "score to be sure of."
+            "Measured for this site, like the next chart and unlike everything else here: 88 "
+            "open-weight models of up to 16 billion parameters, run on one NVIDIA L40S and "
+            "metered at the card. Every model shares today's hardware, so the fall is models "
+            "needing less computation to do as well, not chips improving. GPU only and fully "
+            "batched, so a floor on what a real service draws. As measured in December 2026, "
+            "energy has fallen 5.5 times for passages (1.6 to 6.7 across the five models), 7.2 "
+            "for messages (2.9 to 11.9) and 5.5 for function calls (5.5 to 22.6). Few models "
+            "from 2023 were measured; from the end of that year, where the shading starts, the "
+            "falls are 2.3 (1.6 to 3.7), 7.2 (2.9 to 7.3) and 5.5 (5.5 to 14.0). For passages "
+            "and messages, this way of setting the bar was chosen after the first results were "
+            "in. The tasks, from SQuAD, Banking77 and the Berkeley Function-Calling "
+            "Leaderboard, differ in length, so the lines' heights are not comparable. A hollow "
+            "circle is a step too close in score to be sure of."
+        ),
+    ),
+    SeriesSpec(
+        id="energy-maths-code",
+        title="Least energy for an open model to solve a maths problem or write code",
+        short_title="Energy for maths and code",
+        description=(
+            "The same measure as the chart above, for two tasks with longer answers: school-level "
+            "word problems, and short Python functions that have to pass their tests. Least GPU "
+            "energy per item among open-weight models released to date that do at least as well "
+            "as Mistral-7B did in September 2023, shaded with the range for five models from 2023."
+        ),
+        group="environment",
+        sources=[ENERGY_PER_TASK],
+        fetch=energy_per_task.least_energy_worked_answers,
+        y=Axis(title="GPU energy per item", log=True, tickformat=".3~r", ticksuffix=" J"),
+        line_shape="hv",
+        notes=(
+            "Measured on the same card and in the same way as the chart above. As of December "
+            "2026, energy has fallen 3.4 times for maths (2.7 to 13.1 across the five models) and "
+            "11.2 for code (4.8 to 42.6). The first step for code, from 21 joules to 9, came "
+            "within five weeks, from a small model made for coding. From the end of 2023, where "
+            "the shading starts, the falls are 2.8 (2.7 to 7.2) and 4.8 (4.8 to 9.4). Code has no "
+            "shading until 2026 because all five models give the same line until then. The "
+            "smallest models answer faster than the machine can feed the card, which draws power "
+            "while it waits, so their energy is overstated and the recent falls understated. "
+            "Sixteen models were also measured thinking before they answer in maths, and seven in "
+            "code, with the thinking charged for. None set a step. The maths problems were "
+            "written for this and are new to every model. The code problems, from MBPP+ and "
+            "HumanEval+, are public, and newer models may have trained on them. A hollow circle "
+            "is a step too close in score to be sure of."
         ),
     ),
     SeriesSpec(
