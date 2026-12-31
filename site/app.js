@@ -227,11 +227,13 @@ function layoutFor(series, logScale) {
 
   return {
     margin: { l: 68, r: 18, t: 26, b: 40 },
-    paper_bgcolor: 'rgba(0,0,0,0)',
-    plot_bgcolor: 'rgba(0,0,0,0)',
+    /* The card's own colour, not transparent: Plotly takes the hover box and the
+     * edge of its guide line from these, and guesses white if they are clear. */
+    paper_bgcolor: palette.panel,
+    plot_bgcolor: palette.panel,
     font: { color: palette.soft, size: 12 },
     hovermode: 'x unified',
-    hoverlabel: { align: 'left' },
+    hoverlabel: { align: 'left', bordercolor: palette.faint, font: { color: palette.ink } },
     showlegend: series.lines.length > 1,
     legend: { orientation: 'h', y: -0.14, x: 0, font: { size: 12 }, tracegroupgap: 0 },
     xaxis: {
@@ -240,6 +242,8 @@ function layoutFor(series, logScale) {
       gridcolor: palette.rule,
       zeroline: false,
       linecolor: palette.rule,
+      spikecolor: palette.faint,
+      spikethickness: 1,
     },
     yaxis: {
       type: logScale ? 'log' : 'linear',
