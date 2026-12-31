@@ -21,7 +21,7 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "Measured for this site, like the next chart and unlike everything else here: 88 open-weight models of up to 16 billion parameters, run on one NVIDIA L40S and metered at the card. Every model shares today's hardware, so the fall is models needing less computation to do as well, not chips improving. GPU only and fully batched, so a floor on what a real service draws. As measured in December 2026, energy has fallen 5.5 times for passages (1.6 to 6.7 across the five models), 7.2 for messages (2.9 to 11.9) and 5.5 for function calls (5.5 to 22.6). Few models from 2023 were measured; from the end of that year, where the shading starts, the falls are 2.3 (1.6 to 3.7), 7.2 (2.9 to 7.3) and 5.5 (5.5 to 14.0). For passages and messages, this way of setting the bar was chosen after the first results were in. The tasks, from SQuAD, Banking77 and the Berkeley Function-Calling Leaderboard, differ in length, so the lines' heights are not comparable. A hollow circle is a step too close in score to be sure of.",
- "updated": "2026-12-31T05:38:22Z",
+ "updated": "2026-12-31T14:42:25Z",
  "new_data": "2026-12-31",
  "lines": [
   {

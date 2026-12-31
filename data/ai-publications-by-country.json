@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are roughly 12% to 30% of the total, depending on the year. Recent years keep growing as indexing catches up. The count combines two OpenAlex subfields, Artificial Intelligence and Computer Vision and Pattern Recognition. China's lead is much larger with vision included than without it. Both subfields are broader than their names: they also take in topics such as AI ethics, educational technology, augmented reality and image encryption.",
- "updated": "2026-12-31T05:38:23Z",
+ "updated": "2026-12-31T14:42:26Z",
  "new_data": "2026-08-06",
  "lines": [
   {
@@ -28,7 +28,7 @@
    "points": [
     [
      "2010-01-01",
-     13047.0
+     13048.0
     ],
     [
      "2011-01-01",
@@ -40,27 +40,27 @@
     ],
     [
      "2013-01-01",
-     14023.0
+     14021.0
     ],
     [
      "2014-01-01",
-     13997.0
+     13998.0
     ],
     [
      "2015-01-01",
-     14749.0
+     14747.0
     ],
     [
      "2016-01-01",
-     15989.0
+     15987.0
     ],
     [
      "2017-01-01",
-     17690.0
+     17692.0
     ],
     [
      "2018-01-01",
-     21612.0
+     21610.0
     ],
     [
      "2019-01-01",
@@ -76,19 +76,19 @@
     ],
     [
      "2022-01-01",
-     30226.0
+     30227.0
     ],
     [
      "2023-01-01",
-     34292.0
+     34289.0
     ],
     [
      "2024-01-01",
-     40918.0
+     40917.0
     ],
     [
      "2025-01-01",
-     51251.0
+     51257.0
     ]
    ]
   },
@@ -97,7 +97,7 @@
    "points": [
     [
      "2010-01-01",
-     24602.0
+     24603.0
     ],
     [
      "2011-01-01",
@@ -145,7 +145,7 @@
     ],
     [
      "2022-01-01",
-     60070.0
+     60069.0
     ],
     [
      "2023-01-01",
@@ -153,11 +153,11 @@
     ],
     [
      "2024-01-01",
-     91391.0
+     91392.0
     ],
     [
      "2025-01-01",
-     110481.0
+     110486.0
     ]
    ]
   },
@@ -166,67 +166,67 @@
    "points": [
     [
      "2010-01-01",
-     46705.0
+     46710.0
     ],
     [
      "2011-01-01",
-     48838.0
+     48846.0
     ],
     [
      "2012-01-01",
-     53280.0
+     53281.0
     ],
     [
      "2013-01-01",
-     54707.0
+     54708.0
     ],
     [
      "2014-01-01",
-     57995.0
+     57993.0
     ],
     [
      "2015-01-01",
-     59967.0
+     59970.0
     ],
     [
      "2016-01-01",
-     62310.0
+     62312.0
     ],
     [
      "2017-01-01",
-     66486.0
+     66547.0
     ],
     [
      "2018-01-01",
-     75104.0
+     75159.0
     ],
     [
      "2019-01-01",
-     82473.0
+     82479.0
     ],
     [
      "2020-01-01",
-     87864.0
+     87871.0
     ],
     [
      "2021-01-01",
-     96078.0
+     96084.0
     ],
     [
      "2022-01-01",
-     103183.0
+     103221.0
     ],
     [
      "2023-01-01",
-     120380.0
+     120427.0
     ],
     [
      "2024-01-01",
-     140757.0
+     140817.0
     ],
     [
      "2025-01-01",
-     177003.0
+     177061.0
     ]
    ]
   }

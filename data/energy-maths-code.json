@@ -21,7 +21,7 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "Measured on the same card and in the same way as the chart above. As of December 2026, energy has fallen 3.4 times for maths (2.7 to 13.1 across the five models) and 11.2 for code (4.8 to 42.6). The first step for code, from 21 joules to 9, came within five weeks, from a small model made for coding. From the end of 2023, where the shading starts, the falls are 2.8 (2.7 to 7.2) and 4.8 (4.8 to 9.4). Code has no shading until 2026 because all five models give the same line until then. The smallest models answer faster than the machine can feed the card, which draws power while it waits, so their energy is overstated and the recent falls understated. Sixteen models were also measured thinking before they answer in maths, and seven in code, with the thinking charged for. None set a step. The maths problems were written for this and are new to every model. The code problems, from MBPP+ and HumanEval+, are public, and newer models may have trained on them. A hollow circle is a step too close in score to be sure of.",
- "updated": "2026-12-31T05:38:22Z",
+ "updated": "2026-12-31T14:42:25Z",
  "new_data": "2026-12-31",
  "lines": [
   {
