@@ -37,7 +37,8 @@ _QUERIES = {
 }
 
 # OpenAlex ranks each work against others of the same type, year and subfield.
-TOP_CITED = "citation_normalized_percentile.is_in_top_10_percent:true"
+TOP_10_PERCENT = "citation_normalized_percentile.is_in_top_10_percent:true"
+TOP_1_PERCENT = "citation_normalized_percentile.is_in_top_1_percent:true"
 
 
 def _yearly_counts(*filters: str, last_year: int) -> dict[str, int]:
@@ -73,15 +74,24 @@ def ai_publications_by_country() -> list[Line]:
     return lines
 
 
-def top_cited_share_by_country() -> list[Line]:
+def top_10_percent_share_by_country() -> list[Line]:
     """Each country's share of the most-cited tenth of AI papers, in percent."""
+    return _share_by_country(TOP_10_PERCENT)
+
+
+def top_1_percent_share_by_country() -> list[Line]:
+    """Each country's share of the most-cited hundredth of AI papers, in percent."""
+    return _share_by_country(TOP_1_PERCENT)
+
+
+def _share_by_country(top_cited: str) -> list[Line]:
     # One year behind the volume chart: papers from the year just ended have had
     # as little as a few weeks to be cited, so their ranking is mostly noise.
     last_year = date.today().year - 2
-    totals = _yearly_counts(TOP_CITED, KNOWN_COUNTRY, last_year=last_year)
+    totals = _yearly_counts(top_cited, KNOWN_COUNTRY, last_year=last_year)
     lines = []
     for label, country_filter in _QUERIES.items():
-        counts = _yearly_counts(TOP_CITED, country_filter, last_year=last_year)
+        counts = _yearly_counts(top_cited, country_filter, last_year=last_year)
         lines.append(
             Line(
                 label,

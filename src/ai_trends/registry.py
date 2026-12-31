@@ -512,7 +512,7 @@ SERIES = [
         ),
         group="research",
         sources=[OPENALEX],
-        fetch=openalex.top_cited_share_by_country,
+        fetch=openalex.top_10_percent_share_by_country,
         y=Axis(title="Share of top-10% papers (%)", tickformat=".1~f", rangemode="tozero"),
         notes=(
             "Citations measure attention, not quality, and researchers favour work from "
@@ -526,7 +526,28 @@ SERIES = [
             "lines add up to more than 100%. The few percent of top-cited papers with no "
             "country recorded are left out. The result depends on where the lines are "
             "drawn: China passes the US later if computer vision is left out, or if only "
-            "the top 1% are counted."
+            "the top 1% are counted, as in the next chart."
+        ),
+    ),
+    SeriesSpec(
+        id="ai-top-1-percent-cited-by-country",
+        title="Share of the top 1% most-cited AI papers, by country",
+        short_title="Most-cited, top 1%",
+        description=(
+            "The same measure as the chart above, for the top 1% by citations instead of "
+            "the top 10%."
+        ),
+        group="research",
+        sources=[OPENALEX],
+        fetch=openalex.top_1_percent_share_by_country,
+        y=Axis(title="Share of top-1% papers (%)", tickformat=".1~f", rangemode="tozero"),
+        notes=(
+            "Counted in the same way as the chart above, and the same cautions apply. "
+            "There are about a tenth as many papers here, from roughly 1,000 in 2010 to "
+            "2,700 in 2024, so a gap of a point or two between lines, or a wobble of that "
+            "size from one year to the next, may be chance. Leaving out computer vision "
+            "matters more here than in the top 10%: without it, the US stays well ahead "
+            "of China in every year."
         ),
     ),
     SeriesSpec(
