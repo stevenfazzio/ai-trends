@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Epoch's estimates, pieced together from company filings, analysts and press reports; most companies do not publish chip sales. Each designer's total is uncertain by roughly 15 to 20%. Speed is peak 8-bit throughput, as quoted for the chip rather than measured on real work. The count opens with NVIDIA in 2022, adds Google late that year and the rest in 2024, so sales before then are missing, and chips since retired are not taken out. The total also includes Cambricon, whose sales are too small to draw. Quarters Epoch has only partly counted are left out.",
- "updated": "2026-12-31T05:11:40Z",
+ "updated": "2026-12-31T05:38:22Z",
  "new_data": "2026-12-30",
  "lines": [
   {

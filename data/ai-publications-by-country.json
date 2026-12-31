@@ -20,7 +20,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "A paper with authors in several countries counts once for each, so the lines are not a partition. 'Rest of world' excludes any paper with a US or Chinese author. Papers with no country recorded for any author appear in none of the lines; they are roughly 12% to 30% of the total, depending on the year. Recent years keep growing as indexing catches up. The count combines two OpenAlex subfields, Artificial Intelligence and Computer Vision and Pattern Recognition. China's lead is much larger with vision included than without it. Both subfields are broader than their names: they also take in topics such as AI ethics, educational technology, augmented reality and image encryption.",
- "updated": "2026-12-31T05:11:41Z",
+ "updated": "2026-12-31T05:38:23Z",
  "new_data": "2026-08-06",
  "lines": [
   {
