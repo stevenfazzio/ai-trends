@@ -20,8 +20,8 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Capacity the sites can draw, not the electricity they actually consume. Epoch tracks roughly eighty sites and the coverage is overwhelmingly American, so this is a floor on the global total rather than a measurement of it. Their timelines extend to 2030 because they include announced build schedules; everything after today is excluded here. As Epoch adds sites, earlier totals rise too.",
- "updated": "2026-12-30T14:30:14Z",
- "new_data": "2026-12-30",
+ "updated": "2026-12-31T05:11:40Z",
+ "new_data": "2026-12-31",
  "lines": [
   {
    "name": "Tracked AI datacentres",
@@ -1457,6 +1457,10 @@
     [
      "2026-12-30",
      21492.1083296
+    ],
+    [
+     "2026-12-31",
+     23327.7483296
     ]
    ]
   }
