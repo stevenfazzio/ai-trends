@@ -21,10 +21,18 @@ MATCHED_CSV = f"{_RESULTS}/matched.csv"
 # One row per model and task. Read only for the date of the newest model.
 SUMMARY_CSV = f"{_RESULTS}/summary.csv"
 
-_TASKS = {
+# The upstream's names for its tasks, and what the charts call them. Answers to
+# the first three usually run to a few dozen tokens, and to the others to a
+# hundred or more. The upstream also has "toolcall", an easier version of "toolchoice"
+# with only one function to call, and names "toolchoice" as the one to chart.
+_SHORT_ANSWERS = {
     "extraction": "Answer from a passage",
     "intent": "Route a customer message",
-    "toolcall": "Write a function call",
+    "toolchoice": "Choose a function and call it",
+}
+_WORKED_ANSWERS = {
+    "maths": "Solve a word problem",
+    "code": "Write a Python function",
 }
 
 
@@ -46,7 +54,17 @@ def _range_across(lines: list[list[dict]], until: str) -> list[BandPoint]:
     return [(when, round(min(at), 3), round(max(at), 3)) for when, at in levels]
 
 
-def least_energy_to_match_2023() -> list[Line]:
+def least_energy_short_answers() -> list[Line]:
+    """Tasks answered in a label, a phrase or a function call."""
+    return _least_energy_to_match_2023(_SHORT_ANSWERS)
+
+
+def least_energy_worked_answers() -> list[Line]:
+    """Tasks whose answer is worked out at length: maths and code."""
+    return _least_energy_to_match_2023(_WORKED_ANSWERS)
+
+
+def _least_energy_to_match_2023(tasks: dict[str, str]) -> list[Line]:
     """One line per task: least energy among models at least as good as a 2023 one.
 
     The repository draws a line for each of five 2023 models and names one of
@@ -57,7 +75,7 @@ def least_energy_to_match_2023() -> list[Line]:
     """
     steps: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for row in get_csv(MATCHED_CSV):
-        if row.get("task") not in _TASKS or not parse_float(row.get("joules_per_item")):
+        if row.get("task") not in tasks or not parse_float(row.get("joules_per_item")):
             continue
         if row.get("kind") != "near_miss":
             steps[row["task"]][row["reference"]].append(row)
@@ -67,11 +85,12 @@ def least_energy_to_match_2023() -> list[Line]:
     latest = max(row["released"] for row in get_csv(SUMMARY_CSV) if row.get("released"))
 
     lines = []
-    for task, name in _TASKS.items():
+    for task, name in tasks.items():
         by_reference = [sorted(rows, key=lambda row: row["date"]) for rows in steps[task].values()]
         rows = next((rows for rows in by_reference if rows[0]["headline"] == "yes"), None)
         if rows is None:
-            continue
+            # Better a chart marked as out of date than one missing a line.
+            raise ValueError(f"no headline line for {task} in {MATCHED_CSV}")
         points = [(row["date"], round(float(row["joules_per_item"]), 3)) for row in rows]
         # The model without its publisher, and what it scored.
         labels = [f"{row['model'].split('/')[-1]}, {float(row['score']):.1%}" for row in rows]

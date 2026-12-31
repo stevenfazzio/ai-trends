@@ -6,8 +6,8 @@ daily from public sources and published to GitHub Pages.
 **→ https://stevenfazzio.com/ai-trends/**
 
 Every chart plots published numbers and links back to them. Almost all are
-someone else's. The exception is the energy-per-task chart: that was measured
-for this site, and is published with its method and raw data in
+someone else's. The exceptions are the two charts of energy per task: they were
+measured for this site, and are published with their method and raw data in
 [llm-energy-per-task](https://github.com/stevenfazzio/llm-energy-per-task),
 which the build reads like any other upstream.
 
