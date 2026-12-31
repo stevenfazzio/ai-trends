@@ -32,7 +32,7 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "The Pew, Gallup and YouGov figures are hand-entered from published releases \u2014 none offers a machine-readable feed \u2014 with every figure's citation recorded alongside it in manual/us-ai-opinion.csv. Pew worded its first reading, in 2021, differently: it asked about 'artificial intelligence computer programs' after a sentence saying what they do, and has asked about 'artificial intelligence (AI)' since. Pew reports the two as one trend, but some of the change after 2021 could come from the wording. YouGov surveys adult citizens from a panel people sign up for, where the other pollsters recruit at random. Its June 2024 and December 2026 readings come from its poll with The Economist and the rest from its own surveys; those two have the lowest positive shares, so part of the latest drop may be the change of survey. The Epoch AI line is read from the CSV Epoch publishes for each wave of its tracker: about 2,000 US adults from Ipsos' KnowledgePanel, fielded over a few days each month since October 2026, with each point at the middle of the fieldwork. Epoch asks Pew's question word for word but adds a 'Not sure' answer, which about one respondent in five took in the first wave, where Pew offers only more excited, more concerned and equally both. That is why the Epoch line runs several points below Pew's, and why the two are never joined up. The lines come from different surveys with different question wording and sampling, so read the movement within a line and not the gaps between them.",
- "updated": "2026-12-31T14:43:30Z",
+ "updated": "2026-12-31T20:01:55Z",
  "new_data": "2026-12-30",
  "lines": [
   {

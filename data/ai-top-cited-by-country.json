@@ -19,8 +19,8 @@
  "mode": "recompute",
  "annotations": true,
  "line_shape": "linear",
- "notes": "Citations measure attention, not quality, and researchers favour work from their own country when citing, most strongly in China (Qiu, Steinwender and Azoulay, NBER working paper 32468), which flatters its share here. OpenAlex ranks each paper against others of the same type, year and subfield, by citations in its publication year and the three after. The latest years are still inside that window, so their shares will move. The chart stops a year before the paper count does, because the newest papers have had little time to be cited. A paper with authors in several countries counts for each, so the lines add up to more than 100%. The few percent of top-cited papers with no country recorded are left out. The result depends on where the lines are drawn: China passes the US later if computer vision is left out, or if only the top 1% are counted.",
- "updated": "2026-12-31T14:42:27Z",
+ "notes": "Citations measure attention, not quality, and researchers favour work from their own country when citing, most strongly in China (Qiu, Steinwender and Azoulay, NBER working paper 32468), which flatters its share here. OpenAlex ranks each paper against others of the same type, year and subfield, by citations in its publication year and the three after. The latest years are still inside that window, so their shares will move. The chart stops a year before the paper count does, because the newest papers have had little time to be cited. A paper with authors in several countries counts for each, so the lines add up to more than 100%. The few percent of top-cited papers with no country recorded are left out. The result depends on where the lines are drawn: China passes the US later if computer vision is left out, or if only the top 1% are counted, as in the next chart.",
+ "updated": "2026-12-31T20:00:52Z",
  "new_data": "2026-12-30",
  "lines": [
   {
