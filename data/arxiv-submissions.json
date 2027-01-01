@@ -19,8 +19,8 @@
  "annotations": true,
  "line_shape": "linear",
  "notes": "Counted by submission date and primary-or-cross-listed category, so a paper in both cs.LG and cs.CL appears in both lines. The newest month is dropped because cross-lists keep landing for weeks after a month closes.",
- "updated": "2026-12-31T20:01:15Z",
- "new_data": "2026-12-03",
+ "updated": "2027-01-01T15:07:45Z",
+ "new_data": "2027-01-01",
  "lines": [
   {
    "name": "cs.AI (Artificial Intelligence)",
@@ -592,6 +592,10 @@
     [
      "2026-10-01",
      6735.0
+    ],
+    [
+     "2026-11-01",
+     5879.0
     ]
    ]
   },
@@ -1165,6 +1169,10 @@
     [
      "2026-10-01",
      7010.0
+    ],
+    [
+     "2026-11-01",
+     5662.0
     ]
    ]
   },
@@ -1738,6 +1746,10 @@
     [
      "2026-10-01",
      3437.0
+    ],
+    [
+     "2026-11-01",
+     2416.0
     ]
    ]
   },
@@ -2311,6 +2323,10 @@
     [
      "2026-10-01",
      4059.0
+    ],
+    [
+     "2026-11-01",
+     4804.0
     ]
    ]
   }

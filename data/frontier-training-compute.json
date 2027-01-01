@@ -20,8 +20,8 @@
  "annotations": true,
  "line_shape": "hv",
  "notes": "Models are attributed to the country of the first-listed organisation. Compute figures are Epoch's estimates and are frequently revised; only about half of the catalogued models carry a compute estimate at all.",
- "updated": "2026-12-31T20:00:50Z",
- "new_data": "2026-12-18",
+ "updated": "2027-01-01T15:07:20Z",
+ "new_data": "2027-01-01",
  "lines": [
   {
    "name": "United States",
@@ -115,7 +115,7 @@
      9.4e+26
     ],
     [
-     "2026-12-17",
+     "2026-12-31",
      9.4e+26
     ]
    ]
@@ -188,7 +188,7 @@
      2.505e+25
     ],
     [
-     "2026-12-17",
+     "2026-12-31",
      2.505e+25
     ]
    ]
@@ -269,7 +269,7 @@
      1.24e+25
     ],
     [
-     "2026-12-17",
+     "2026-12-31",
      1.24e+25
     ]
    ]
